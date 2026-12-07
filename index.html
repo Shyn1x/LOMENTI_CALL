@@ -457,7 +457,7 @@ function updateVisibleStepNumbers(){
  let number=start;
  app.querySelectorAll('.step').forEach(el=>{
   const eyebrow=el.querySelector(':scope > .eyebrow');
-  if(!eyebrow || !/^\\d+$/.test(eyebrow.textContent.trim()))return;
+  if(!eyebrow || !/^\d+$/.test(eyebrow.textContent.trim()))return;
   const desired=String(number++).padStart(2,'0');
   if(eyebrow.textContent!==desired)eyebrow.textContent=desired;
  });
