@@ -451,7 +451,20 @@ document.getElementById('new-call').onclick=()=>{window.faqOpen=false;scenario=n
 
 function button(text,fn,active=false){const b=document.createElement('button');b.className='choice'+(active?' active':'');b.textContent=text;b.onclick=fn;return b}
 function step(label,phrase,choices,level){const s=document.createElement('section');s.className='step';const e=document.createElement('div');e.className='eyebrow';e.textContent=label;s.append(e);const p=document.createElement('p');p.textContent=phrase;s.append(p);if(choices.length){const c=document.createElement('div');c.className='choices';for(const [text,key] of choices){const btn=button(text,()=>{if(key==='companyYes'||key==='companyWrong'||key==='personYes'||key==='personOther'){chooseOpening(key);return}if(isNoThanks(text)){explicitDecline=true;render();scrollToCurrentStep();return}explicitDecline=false;path=path.slice(0,level);path.push(key);render();scrollToCurrentStep()},path[level]===key);btn.dataset.choiceKey=key;c.append(btn)}s.append(c)}return s}
-function scrollToCurrentStep(){requestAnimationFrame(()=>{const steps=app.querySelectorAll('.step');if(steps.length)steps[steps.length-1].scrollIntoView({behavior:'smooth',block:'nearest'});});}
+function updateVisibleStepNumbers(){
+ // In the opening, only the active question is visible; its number still advances.
+ const start=openingStage===0?1:openingStage===1||openingStage===3?2:openingStage===2?3:3;
+ let number=start;
+ app.querySelectorAll('.step').forEach(el=>{
+  const eyebrow=el.querySelector(':scope > .eyebrow');
+  if(!eyebrow || !/^\\d+$/.test(eyebrow.textContent.trim()))return;
+  const desired=String(number++).padStart(2,'0');
+  if(eyebrow.textContent!==desired)eyebrow.textContent=desired;
+ });
+}
+const stepNumberObserver=new MutationObserver(()=>updateVisibleStepNumbers());
+stepNumberObserver.observe(app,{childList:true,subtree:true});
+function scrollToCurrentStep(){requestAnimationFrame(()=>{updateVisibleStepNumbers();const steps=app.querySelectorAll('.step');if(steps.length)steps[steps.length-1].scrollIntoView({behavior:'smooth',block:'nearest'});});}
 function branch(parent){const b=document.createElement('div');b.className='branch';parent.append(b);return b}
 
 function appendProjectDiscussion(parent,level,mode='process'){
