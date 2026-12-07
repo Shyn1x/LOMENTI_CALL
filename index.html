@@ -453,7 +453,7 @@ function button(text,fn,active=false){const b=document.createElement('button');b
 function step(label,phrase,choices,level){const s=document.createElement('section');s.className='step';const e=document.createElement('div');e.className='eyebrow';e.textContent=label;s.append(e);const p=document.createElement('p');p.textContent=phrase;s.append(p);if(choices.length){const c=document.createElement('div');c.className='choices';for(const [text,key] of choices){const btn=button(text,()=>{if(key==='companyYes'||key==='companyWrong'||key==='personYes'||key==='personOther'){chooseOpening(key);return}if(isNoThanks(text)){explicitDecline=true;render();scrollToCurrentStep();return}explicitDecline=false;path=path.slice(0,level);path.push(key);render();scrollToCurrentStep()},path[level]===key);btn.dataset.choiceKey=key;c.append(btn)}s.append(c)}return s}
 function updateVisibleStepNumbers(){
  // In the opening, only the active question is visible; its number still advances.
- const start=openingStage===0?1:openingStage===1||openingStage===3?2:openingStage===2?3:3;
+ const start=1;
  let number=start;
  app.querySelectorAll('.step').forEach(el=>{
   const eyebrow=el.querySelector(':scope > .eyebrow');
@@ -609,6 +609,28 @@ function render(){
  const h=document.createElement('h1');h.textContent=x.scenarios[scenario][0];app.append(h);
  const progress=document.createElement('nav');progress.className='call-progress';progress.setAttribute('aria-label',language==='ru'?'Этап разговора':'Sarunas posms');const stages=language==='ru'?['Приветствие','Потребность','Предложение','Завершение']:['Ievads','Vajadzība','Piedāvājums','Noslēgums'];const stage=0;stages.forEach((name,i)=>{const item=document.createElement('span');item.textContent=name;item.className=i===stage?'active':i<stage?'done':'';if(i===stage)item.setAttribute('aria-current','step');progress.append(item)});app.append(progress);
  if(explicitDecline){app.append(step(x.finish,language==='ru'?'Понимаю, тогда на этом остановимся. Не буду отвлекать вас дальше. Хорошего вам дня!':'Saprotu, tad ar to arī beigsim. Neaizkavēšu jūs ilgāk. Lai jums jauka diena!',[],0));app.append(button(language==='ru'?'↩ Отменить последнее нажатие':'↩ Atcelt pēdējo izvēli',()=>{explicitDecline=false;render();scrollToCurrentStep()}));updateCallProgress();return}
+ // Keep the answered opening questions in view instead of replacing them.
+ if(openingStage!==0){
+  const ru=language==='ru';
+  const history=(phrase,answer,previousStage)=>{
+   const card=step('01',phrase,[],0);
+   const chosen=document.createElement('div');chosen.className='choices';
+   const selected=document.createElement('span');selected.className='choice active';selected.textContent=answer;
+   const edit=button(ru?'↩ Изменить ответ':'↩ Mainīt atbildi',()=>{openingStage=previousStage;if(previousStage===0)path=[];render();scrollToCurrentStep()});
+   chosen.append(selected,edit);card.append(chosen);app.append(card);
+  };
+  if([1,2,4].includes(openingStage)){
+   history(ru?'Добрый день! Меня зовут Валдис. Подскажите, пожалуйста, я правильно дозвонился в [название компании]?':'Labdien! Mani sauc Valdis. Vai esmu sazvanījis [uzņēmuma nosaukums]?',ru?'Да, верно':'Jā, pareizi',0);
+  }else if([3,5,6].includes(openingStage)){
+   history(ru?'Добрый день! Меня зовут Валдис. Подскажите, пожалуйста, я правильно дозвонился в [название компании]?':'Labdien! Mani sauc Valdis. Vai esmu sazvanījis [uzņēmuma nosaukums]?',ru?'Нет, ошиблись':'Nē, kļūdījāties',0);
+  }
+  if([2,4].includes(openingStage)){
+   history(ru?'Спасибо! Я занимаюсь разработкой сайтов и хотел бы кое-что предложить вашей компании. Подскажите, пожалуйста, могу я обсудить это с вами или по таким вопросам лучше обратиться к кому-то другому?':'Paldies! Es nodarbojos ar mājaslapu izstrādi un vēlētos jūsu uzņēmumam kaut ko piedāvāt. Sakiet, lūdzu, vai varu to apspriest ar jums, vai par šādiem jautājumiem labāk vērsties pie kāda cita?',openingStage===2?(ru?'Да, со мной':'Jā, ar mani'):(ru?'Лучше с другим человеком':'Labāk ar citu cilvēku'),1);
+  }
+  if([5,6].includes(openingStage)){
+   history(ru?'Я действительно ошибся номером или это ваша компания, но ответил другой сотрудник?':'Vai kļūdījos ar numuru, vai tomēr sazvanīju uzņēmumu, bet atbildēja cits darbinieks?',openingStage===5?(ru?'Это другой номер':'Tas ir cits numurs'):(ru?'Это наша компания':'Tas ir mūsu uzņēmums'),3);
+  }
+ }
  if(openingStage!==2){
  const ru=language==='ru';
  if(openingStage===0)app.append(step('01',ru?'Добрый день! Меня зовут Валдис. Подскажите, пожалуйста, я правильно дозвонился в [название компании]?':'Labdien! Mani sauc Valdis. Vai esmu sazvanījis [uzņēmuma nosaukums]?',[[ru?'Да, верно':'Jā, pareizi','companyYes'],[ru?'Нет, ошиблись':'Nē, kļūdījāties','companyWrong']],0));
