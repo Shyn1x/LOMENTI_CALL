@@ -455,26 +455,38 @@ function branch(parent){const b=document.createElement('div');b.className='branc
 
 function appendProjectDiscussion(parent,level){
  const ru=language==='ru',x=t();
- parent.append(step(String(level+1).padStart(2,'0'),ru?
- 'Сначала мы вместе определим, какая информация нужна на сайте и какой внешний вид вам подходит. Потом согласуем объём работы и стоимость, подготовим сайт, покажем вам результат и внесём предусмотренные договорённостью правки. Техническую часть возьмём на себя; от вас понадобятся материалы и согласование. Если захотите, можем уже сейчас обсудить, что подошло бы вашей компании. (Валдис: если клиент уже рассказал о своих задачах, не задавай те же вопросы снова.)':
- 'Vispirms kopā vienojamies par vajadzīgo informāciju un mājaslapas izskatu. Tad saskaņojam darbu apjomu un cenu, izstrādājam mājaslapu, parādām rezultātu un veicam norunātos labojumus. Tehnisko daļu uzņemamies mēs; no jums būs vajadzīgi materiāli un saskaņojums. Ja vēlaties, varam jau tagad apspriest jūsu uzņēmumam piemērotu risinājumu. (Valdi: nepārjautā to, ko klients jau ir pastāstījis.)',
- ru?[['Обсудим мой сайт','projectTalk'],['Сколько стоит?','projectPrice'],['Давайте позже','projectLater'],['Нет, спасибо','projectDecline']]:
- [['Apspriedīsim manu mājaslapu','projectTalk'],['Cik tas maksā?','projectPrice'],['Vēlāk','projectLater'],['Nē, paldies','projectDecline']],level));
- if(!path[level])return;
- const b=branch(parent),choice=path[level];
+ const choices=ru?[['Обсудим мой сайт','projectTalk'],['Сколько стоит?','projectPrice'],['Давайте позже','projectLater'],['Нет, спасибо','projectDecline']]:[['Apspriedīsim manu mājaslapu','projectTalk'],['Cik tas maksā?','projectPrice'],['Vēlāk','projectLater'],['Nē, paldies','projectDecline']];
+ const intro=ru?'Обычно мы начинаем просто: смотрим, какая информация нужна вашим клиентам и какой внешний вид вам нравится. Если идея подойдёт, уже потом спокойно согласуем объём работы и стоимость. Можно начать с небольшого сайта, без лишних сложностей.':'Parasti sākam vienkārši: paskatāmies, kāda informācija vajadzīga jūsu klientiem un kāds izskats jums patīk. Ja ideja derēs, pēc tam mierīgi vienosimies par darbu apjomu un cenu. Var sākt ar nelielu mājaslapu, bez liekas sarežģītības.';
+ const pitch=ru?'Хорошо! Например, для вашей компании можно сделать небольшой сайт с [подходящие услуги или товары], примерами и удобной кнопкой связи. Начнём с того, что будет действительно полезно, а детали подберём вместе. Могу отправить краткое предложение по вашему бизнесу, чтобы вам было проще представить результат. (Валдис: подставь только проверенные сведения, не переспрашивай то, что клиент уже рассказал.)':'Labi! Piemēram, jūsu uzņēmumam varētu izveidot nelielu mājaslapu ar [atbilstošām precēm vai pakalpojumiem], piemēriem un ērtu saziņas pogu. Sāksim ar to, kas tiešām noderēs, un detaļas izvēlēsimies kopā. Varu nosūtīt īsu piedāvājumu tieši jūsu uzņēmumam. (Valdi: izmanto tikai pārbaudītu informāciju un nepārjautā jau pateikto.)';
+ const afterTalk=(target,atLevel)=>{
+  target.append(step(String(atLevel+1).padStart(2,'0'),pitch,ru?[['Пришлите предложение','projectSend'],['Давайте обсудим подробнее','projectDetails'],['Сколько стоит?','projectQuote'],['Нет, спасибо','projectDecline']]:[['Atsūtiet piedāvājumu','projectSend'],['Apspriedīsim sīkāk','projectDetails'],['Cik tas maksā?','projectQuote'],['Nē, paldies','projectDecline']],atLevel));
+  if(!path[atLevel])return;
+  const next=branch(target),v=path[atLevel];
+  if(v==='projectDecline'){next.append(step(x.finish,x.declineText,[],atLevel+1));return;}
+  if(v==='projectQuote'){
+   next.append(step(String(atLevel+2).padStart(2,'0'),x.pricing,ru?[['Пришлите предложение','projectSend'],['Обсудим подробнее','projectDetails'],['Нет, спасибо','projectDecline']]:[['Atsūtiet piedāvājumu','projectSend'],['Apspriedīsim sīkāk','projectDetails'],['Nē, paldies','projectDecline']],atLevel+1));
+   if(!path[atLevel+1])return;
+   const more=branch(next),q=path[atLevel+1];
+   if(q==='projectDecline')more.append(step(x.finish,x.declineText,[],atLevel+2));
+   else more.append(step(String(atLevel+3).padStart(2,'0'),q==='projectSend'?(ru?'Конечно. На какую рабочую почту вам отправить короткое предложение? (Валдис: только с согласия, без дополнительных рассылок.)':'Protams. Uz kuru darba e-pastu nosūtīt īsu piedāvājumu? (Valdi: tikai ar piekrišanu, bez papildu sūtījumiem.)'):(ru?'Тогда можем обсудить подходящий для вашего бизнеса вариант. Я предложу основу, а вы скажете, что подходит, без сложной анкеты.':'Tad varam apspriest jūsu uzņēmumam piemērotu variantu. Es piedāvāšu pamatu, bet jūs pateiksiet, kas der, bez garas anketas.'),[],atLevel+2));
+   return;
+  }
+  next.append(step(String(atLevel+2).padStart(2,'0'),v==='projectSend'?(ru?'Конечно! Могу отправить короткое предложение по вашему бизнесу. На какую рабочую почту будет удобно? (Валдис: отправляй только с согласия и без навязчивых напоминаний.)':'Protams! Varu atsūtīt īsu piedāvājumu par jūsu uzņēmumu. Uz kuru darba e-pastu būtu ērti? (Valdi: sūti tikai ar piekrišanu, bez uzmācīgiem atgādinājumiem.)'):(ru?'Давайте так: я предложу простой вариант именно для вашей компании, а вы скажете, подходит ли направление. Не нужно заранее продумывать всё самому. (Валдис: опирайся на деятельность клиента, затем договорись о конкретном следующем шаге.)':'Darām tā: es piedāvāšu vienkāršu variantu tieši jūsu uzņēmumam, un jūs pateiksiet, vai virziens der. Jums nav viss jāizdomā pašam. (Valdi: balsties uz uzņēmuma darbību un vienojies par konkrētu nākamo soli.)'),[],atLevel+1));
+ };
+ parent.append(step(String(level+1).padStart(2,'0'),intro,choices,level));
+ const choice=path[level];if(!choice)return;
+ const b=branch(parent);
  if(choice==='projectDecline'){b.append(step(x.finish,x.declineText,[],level+1));return;}
- if(choice==='projectLater'){
-  b.append(step(x.finish,ru?'Понимаю, не буду вас задерживать. Если захотите вернуться к разговору, контакты есть на lomenti.lv. Перезвоню только если мы отдельно согласуем удобное время. Спасибо!':'Saprotu, neaizkavēšu jūs. Ja vēlēsieties atgriezties pie sarunas, kontakti ir lomenti.lv. Atzvanīšu tikai tad, ja atsevišķi vienosimies par ērtu laiku. Paldies!',[],level+1));return;
- }
+ if(choice==='projectLater'){b.append(step(x.finish,ru?'Понимаю, не буду задерживать. Продолжим только если договоримся об удобном времени. Спасибо!':'Saprotu, neaizkavēšu. Turpināsim tikai tad, ja vienosimies par ērtu laiku. Paldies!',[],level+1));return;}
  if(choice==='projectPrice'){
   b.append(step(String(level+2).padStart(2,'0'),x.pricing,ru?[['Обсудим мой сайт','projectTalk'],['Давайте позже','projectLater'],['Нет, спасибо','projectDecline']]:[['Apspriedīsim manu mājaslapu','projectTalk'],['Vēlāk','projectLater'],['Nē, paldies','projectDecline']],level+1));
   if(!path[level+1])return;
   const c=branch(b);
-  if(path[level+1]==='projectTalk')c.append(step(String(level+3).padStart(2,'0'),ru?'Хорошо! Давайте начнём с самого важного для вашей компании: что вы хотите показать клиентам в первую очередь? (Валдис: если клиент уже сказал — не переспрашивай, уточни только недостающие детали и согласуй следующий шаг.)':'Labi! Sāksim ar svarīgāko jūsu uzņēmumam: ko klientiem vajadzētu redzēt vispirms? (Valdi: ja klients jau atbildēja, nepārjautā, noskaidro tikai trūkstošo.)',[],level+2));
-  else c.append(step(x.finish,path[level+1]==='projectLater'?(ru?'Конечно, вернёмся к вопросу только по вашей инициативе или в отдельно согласованное время. Спасибо!':'Protams, pie šī jautājuma atgriezīsimies tikai pēc jūsu iniciatīvas vai norunātā laikā. Paldies!'):x.declineText,[],level+2));
+  if(path[level+1]==='projectTalk')afterTalk(c,level+2);
+  else c.append(step(x.finish,path[level+1]==='projectLater'?(ru?'Хорошо, вернёмся к теме только по договорённости. Спасибо!':'Labi, pie tēmas atgriezīsimies tikai pēc vienošanās. Paldies!'):x.declineText,[],level+2));
   return;
  }
- b.append(step(String(level+2).padStart(2,'0'),ru?'Хорошо! Давайте начнём с самого важного для вашей компании: что вы хотели бы показать клиентам в первую очередь? (Валдис: используй то, что уже услышал; уточняй только необходимые детали и затем договорись о следующем шаге — кратком предложении или отдельном обсуждении.)':'Labi! Sāksim ar svarīgāko jūsu uzņēmumam: ko jūs vēlētos klientiem parādīt vispirms? (Valdi: izmanto jau dzirdēto, precizē tikai nepieciešamo un vienojies par nākamo soli — īsu piedāvājumu vai atsevišķu sarunu.)',[],level+1));
+ afterTalk(b,level+1);
 }
 function appendSiteExamplesDelivery(parent,level){
  const ru=language==='ru',x=t();
