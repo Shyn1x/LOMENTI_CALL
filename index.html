@@ -453,7 +453,7 @@ function button(text,fn,active=false){const b=document.createElement('button');b
 function step(label,phrase,choices,level){const s=document.createElement('section');s.className='step';const e=document.createElement('div');e.className='eyebrow';e.textContent=label;s.append(e);const p=document.createElement('p');p.textContent=phrase;s.append(p);if(choices.length){const c=document.createElement('div');c.className='choices';for(const [text,key] of choices){const btn=button(text,()=>{if(key==='companyYes'||key==='companyWrong'||key==='personYes'||key==='personOther'){chooseOpening(key);return}if(isNoThanks(text)){explicitDecline=true;path=path.slice(0,level);render();return}explicitDecline=false;path=path.slice(0,level);path.push(key);render()},path[level]===key);btn.dataset.choiceKey=key;c.append(btn)}s.append(c)}return s}
 function branch(parent){const b=document.createElement('div');b.className='branch';parent.append(b);return b}
 
-function appendProjectDiscussion(parent,level){
+function appendProjectDiscussion(parent,level,mode='process'){
  const ru=language==='ru',x=t();
  const choices=ru?[['Обсудим мой сайт','projectTalk'],['Сколько стоит?','projectPrice'],['Давайте позже','projectLater'],['Нет, спасибо','projectDecline']]:[['Apspriedīsim manu mājaslapu','projectTalk'],['Cik tas maksā?','projectPrice'],['Vēlāk','projectLater'],['Nē, paldies','projectDecline']];
  const intro=ru?'Обычно мы начинаем просто: смотрим, какая информация нужна вашим клиентам и какой внешний вид вам нравится. Если идея подойдёт, уже потом спокойно согласуем объём работы и стоимость. Можно начать с небольшого сайта, без лишних сложностей.':'Parasti sākam vienkārši: paskatāmies, kāda informācija vajadzīga jūsu klientiem un kāds izskats jums patīk. Ja ideja derēs, pēc tam mierīgi vienosimies par darbu apjomu un cenu. Var sākt ar nelielu mājaslapu, bez liekas sarežģītības.';
@@ -473,6 +473,7 @@ function appendProjectDiscussion(parent,level){
   }
   next.append(step(String(atLevel+2).padStart(2,'0'),v==='projectSend'?(ru?'Конечно! Могу отправить короткое предложение по вашему бизнесу. На какую рабочую почту будет удобно? (Валдис: отправляй только с согласия и без навязчивых напоминаний.)':'Protams! Varu atsūtīt īsu piedāvājumu par jūsu uzņēmumu. Uz kuru darba e-pastu būtu ērti? (Valdi: sūti tikai ar piekrišanu, bez uzmācīgiem atgādinājumiem.)'):(ru?'Давайте так: я предложу простой вариант именно для вашей компании, а вы скажете, подходит ли направление. Не нужно заранее продумывать всё самому. (Валдис: опирайся на деятельность клиента, затем договорись о конкретном следующем шаге.)':'Darām tā: es piedāvāšu vienkāršu variantu tieši jūsu uzņēmumam, un jūs pateiksiet, vai virziens der. Jums nav viss jāizdomā pašam. (Valdi: balsties uz uzņēmuma darbību un vienojies par konkrētu nākamo soli.)'),[],atLevel+1));
  };
+ if(mode==='pitch'){afterTalk(parent,level);return;}
  parent.append(step(String(level+1).padStart(2,'0'),intro,choices,level));
  const choice=path[level];if(!choice)return;
  const b=branch(parent);
@@ -496,7 +497,7 @@ function appendSiteExamplesDelivery(parent,level){
   'Protams! Visērtāk atvērt lomenti.lv — tur var apskatīt mūsu darbus. Ja tagad nav ērti, varu nosūtīt saiti e-pastā vai SMS. Vai varam uzreiz runāt par jūsu mājaslapu bez piemēriem. Kā jums ērtāk? (Valdi: WhatsApp pagaidām nepiedāvā; saites sūti tikai ar piekrišanu.)',options,level));
  const choice=path[level];if(!choice)return;
  const b=branch(parent);
- if(choice==='exampleDiscuss'){appendProjectDiscussion(b,level+1);return;}
+ if(choice==='exampleDiscuss'){appendProjectDiscussion(b,level+1,'pitch');return;}
  if(choice==='exampleNow'){
   b.append(step(String(level+2).padStart(2,'0'),ru?
    'Отлично! Откройте, пожалуйста, lomenti.lv и посмотрите примеры работ. Я на линии, не торопитесь. (Валдис: подожди, пока клиент посмотрит; ничего не рассказывай поверх просмотра.)':
@@ -518,14 +519,14 @@ function appendSiteExamplesDelivery(parent,level){
   c.append(step(String(level+3).padStart(2,'0'),ru?
    'Ну как вам примеры? Может быть, какой-то вариант понравился? Мы могли бы взять его за ориентир для вашего проекта. (Валдис: выслушай клиента; не переходи к этапам разработки, пока он не ответил.)':
    'Kā jums šķita piemēri? Varbūt kāds variants iepatikās? Mēs varētu to izmantot kā orientieri jūsu projektam. (Valdi: uzklausi klientu; nepārej pie izstrādes posmiem, kamēr viņš nav atbildējis.)',
-   ru?[['Давайте обсудим мой сайт','exampleProceed'],['Расскажите, как работаете','exampleProcess'],['Без просмотра, просто обсудим','exampleSkip']]:
-   [['Apspriedīsim manu mājaslapu','exampleProceed'],['Pastāstiet, kā strādājat','exampleProcess'],['Bez piemēriem, vienkārši apspriedīsim','exampleSkip']],level+2));
+   ru?[['Давайте обсудим мой сайт','exampleProceed'],['Расскажите, как работаете','exampleProcess']]:
+   [['Apspriedīsim manu mājaslapu','exampleProceed'],['Pastāstiet, kā strādājat','exampleProcess']],level+2));
   if(!path[level+2])return;
   const d=branch(c);
-  appendProjectDiscussion(d,level+3);return;
+  appendProjectDiscussion(d,level+3,path[level+2]==='exampleProcess'?'process':'pitch');return;
  }
  // Skipping example viewing is not a refusal of the website project.
- appendProjectDiscussion(c,level+2);
+ appendProjectDiscussion(c,level+2,'pitch');
 }
 
 // Универсальные возражения и завершения звонка — RU/LV.
