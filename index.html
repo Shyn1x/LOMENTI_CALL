@@ -462,38 +462,38 @@ function appendProjectDiscussion(parent,level,mode='process'){
  const move=(parent,at,kind)=>{
   if(kind==='projectDecline'){parent.append(step(x.finish,x.declineText,[],at));return;}
   if(kind==='notReady'){
-   parent.append(step(String(at).padStart(2,'0'),ru?'Понимаю. Если тема интересна, можем договориться, когда удобно к ней вернуться. Только если вы сами хотите.':'Saprotu. Ja tēma interesē, varam vienoties, kad ērti pie tās atgriezties. Tikai ja paši vēlaties.',ru?[['Согласовать время','schedule'],['Нет, спасибо','projectDecline']]:[['Vienoties par laiku','schedule'],['Nē, paldies','projectDecline']],at-1));
-   if(path[at-1]){const n=branch(parent);n.append(step(x.finish,path[at-1]==='schedule'?(ru?'Хорошо, какое время было бы удобно? (Валдис: зафиксируй конкретное время и согласие, не перезванивай без них.)':'Labi, kurš laiks būtu ērts? (Valdi: pieraksti konkrētu laiku un piekrišanu; bez tiem neatzvani.)'):x.declineText,[],at));}return;
+   parent.append(step(String(at).padStart(2,'0'),ru?'Понимаю. Если тема интересна, можем договориться, когда удобно к ней вернуться. Только если вы сами хотите.':'Saprotu. Ja tēma interesē, varam vienoties, kad ērti pie tās atgriezties. Tikai ja paši vēlaties.',ru?[['Согласовать время','schedule'],['Нет, спасибо','projectDecline']]:[['Vienoties par laiku','schedule'],['Nē, paldies','projectDecline']],at));
+   if(path[at]){const n=branch(parent);n.append(step(x.finish,path[at]==='schedule'?(ru?'Хорошо, какое время было бы удобно? (Валдис: зафиксируй конкретное время и согласие, не перезванивай без них.)':'Labi, kurš laiks būtu ērts? (Valdi: pieraksti konkrētu laiku un piekrišanu; bez tiem neatzvani.)'):x.declineText,[],at));}return;
   }
   if(kind==='questions'){
-   parent.append(step(String(at).padStart(2,'0'),ru?'Конечно, спрашивайте. Могу объяснить цену, сроки или что входит в сайт. (Валдис: ответь по существу, воспользуйся быстрыми ответами, если нужно.)':'Protams, jautājiet. Varu izskaidrot cenu, termiņus vai to, kas iekļauts mājaslapā. (Valdi: atbildi konkrēti; ja vajag, izmanto gatavās atbildes.)',ru?[['Условия понятны, продолжим','terms'],['Пока не готов','notReady'],['Нет, спасибо','projectDecline']]:[['Nosacījumi skaidri, turpinām','terms'],['Pagaidām neesmu gatavs','notReady'],['Nē, paldies','projectDecline']],at-1));
-   if(path[at-1])move(branch(parent),at+1,path[at-1]);return;
+   parent.append(step(String(at).padStart(2,'0'),ru?'Конечно, спрашивайте. Могу объяснить цену, сроки или что входит в сайт. (Валдис: ответь по существу, воспользуйся быстрыми ответами, если нужно.)':'Protams, jautājiet. Varu izskaidrot cenu, termiņus vai to, kas iekļauts mājaslapā. (Valdi: atbildi konkrēti; ja vajag, izmanto gatavās atbildes.)',ru?[['Условия понятны, продолжим','terms'],['Пока не готов','notReady'],['Нет, спасибо','projectDecline']]:[['Nosacījumi skaidri, turpinām','terms'],['Pagaidām neesmu gatavs','notReady'],['Nē, paldies','projectDecline']],at));
+   if(path[at])move(branch(parent),at+1,path[at]);return;
   }
   parent.append(step(String(at).padStart(2,'0'),ru?
    'Для небольшого сайта до пяти страниц есть Start — 50 евро в месяц, за первый год 600 евро. Включены разработка и поддержка с двумя небольшими изменениями в месяц. Домен, хостинг и дополнительные функции — отдельно, всё обсуждаем заранее. Если вам такой формат подходит, можем уже сейчас согласовать следующий шаг по запуску.':
    'Nelielai mājaslapai līdz piecām lapām ir Start — 50 eiro mēnesī, pirmajā gadā kopā 600 eiro. Cenā ir izstrāde un atbalsts ar divām nelielām izmaiņām mēnesī. Domēns, hostings un papildu funkcijas ir atsevišķi, visu saskaņojam iepriekš. Ja šāds variants der, varam jau tagad vienoties par nākamo soli.',
-   ru?[['Давайте начнём оформление','start'],['Остались вопросы','questions'],['Нужно подумать','notReady'],['Нет, спасибо','projectDecline']]:[['Sāksim noformēšanu','start'],['Vēl ir jautājumi','questions'],['Jāpadomā','notReady'],['Nē, paldies','projectDecline']],at-1));
-  const answer=path[at-1];if(!answer)return;
+   ru?[['Давайте начнём оформление','start'],['Остались вопросы','questions'],['Нужно подумать','notReady'],['Нет, спасибо','projectDecline']]:[['Sāksim noformēšanu','start'],['Vēl ir jautājumi','questions'],['Jāpadomā','notReady'],['Nē, paldies','projectDecline']],at));
+  const answer=path[at];if(!answer)return;
   const next=branch(parent);
   if(answer==='start'){
    next.append(step(String(at+1).padStart(2,'0'),ru?'Отлично! Тогда договоримся так: я кратко зафиксирую, какой сайт мы обсуждали, и отправлю вам условия и проект договора на рабочую почту. Вы всё проверите, и только после согласования мы начнём работу. На какую рабочую почту вам удобно это получить? (Валдис: это согласие получить документы, а не заключённый договор и не подтверждённая оплата.)':'Lieliski! Tad īsi piefiksēšu, kādu mājaslapu apspriedām, un nosūtīšu nosacījumus un līguma projektu uz darba e-pastu. Jūs visu pārbaudīsiet, un tikai pēc saskaņošanas sāksim darbu. Uz kuru darba e-pastu būtu ērti to saņemt? (Valdi: tā ir piekrišana saņemt dokumentus, nevis noslēgts līgums vai apmaksa.)',[],at));return;
   }
   if(answer==='questions'){
    next.append(step(String(at+1).padStart(2,'0'),ru?'Конечно, что именно хотите уточнить? По условиям, срокам или самому сайту? (Валдис: ответь на конкретный вопрос; цену не повторяй без необходимости.)':'Protams, ko tieši vēlaties precizēt — nosacījumus, termiņus vai pašu mājaslapu? (Valdi: atbildi uz konkrēto jautājumu un neatkārto cenu bez vajadzības.)',ru?[['Готов обсудить запуск','start'],['Пока не готов','notReady'],['Нет, спасибо','projectDecline']]:[['Gatavs apspriest sākšanu','start'],['Pagaidām neesmu gatavs','notReady'],['Nē, paldies','projectDecline']],at));
-   if(path[at]){const last=branch(next);const q=path[at];if(q==='start')last.append(step(String(at+2).padStart(2,'0'),ru?'Тогда можем согласовать следующий шаг: с вашего разрешения отправлю на рабочую почту письменные условия и проект договора. На какой адрес?':'Tad varam vienoties par nākamo soli: ar jūsu atļauju nosūtīšu rakstiskus nosacījumus un līguma projektu uz darba e-pastu. Uz kuru adresi?',[],at+1));else move(last,at+2,q);}return;
+   if(path[at]){const last=branch(next);const q=path[at];if(q==='start')last.append(step(String(at+2).padStart(2,'0'),ru?'Тогда можем согласовать следующий шаг: с вашего разрешения отправлю на рабочую почту письменные условия и проект договора. На какой адрес?':'Tad varam vienoties par nākamo soli: ar jūsu atļauju nosūtīšu rakstiskus nosacījumus un līguma projektu uz darba e-pastu. Uz kuru adresi?',[],at+1));else move(last,at+1,q);}return;
   }
   move(next,at+1,answer);
  };
  if(mode==='process'){
   parent.append(step(String(level+1).padStart(2,'0'),intro,ru?[['Обсудим вариант для моей компании','pitch'],['Сколько стоит?','terms'],['Не сейчас','notReady'],['Нет, спасибо','projectDecline']]:[['Apspriedīsim variantu manam uzņēmumam','pitch'],['Cik maksā?','terms'],['Ne tagad','notReady'],['Nē, paldies','projectDecline']],level));
   const p=path[level];if(!p)return;const target=branch(parent);
-  if(p==='terms'){move(target,level+2,'terms');return;}
-  if(p!=='pitch'){move(target,level+2,p);return;}
+  if(p==='terms'){move(target,level+1,'terms');return;}
+  if(p!=='pitch'){move(target,level+1,p);return;}
   parent=target;level+=1;
  }
  parent.append(step(String(level+1).padStart(2,'0'),proposal,choices,level));
  if(!path[level])return;
- move(branch(parent),level+2,path[level]);
+ move(branch(parent),level+1,path[level]);
 }
 function appendSiteExamplesDelivery(parent,level){
  const ru=language==='ru',x=t();
