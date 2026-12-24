@@ -3,7 +3,7 @@ const FAQ_GROUPS=[["Цена и оплата","Cena un apmaksa",[["Скольк�
 let faqCategory=-1;
 function renderFaq(){
  const app=document.getElementById('app');app.replaceChildren();
- const ru=language==='ru';const back=document.createElement('button');back.className='back';back.textContent=ru?'← К сценариям':'← Pie scenārijiem';back.onclick=()=>{window.faqOpen=false;scenario=null;path=[];render()};app.append(back);
+ const ru=language==='ru';const back=document.createElement('button');back.className='back';back.textContent=scenario===null?(ru?'← К сценариям':'← Pie scenārijiem'):(ru?'← К звонку':'← Atpakaļ pie sarunas');back.onclick=()=>{window.faqOpen=false;render()};app.append(back);
  const h=document.createElement('h1');h.textContent=ru?'Вопросы клиентов':'Klientu jautājumi';app.append(h);
  const info=document.createElement('p');info.className='intro';info.textContent=ru?'Ответы по проекту договора от 03.11.2026. Условия, отмеченные для согласования, уточняйте у команды.':'Atbildes pēc 03.11.2026. līguma projekta. Nesaskaņotos nosacījumus precizējiet komandā.';app.append(info);
  const categories=document.createElement('div');categories.className='faq-cats';app.append(categories);
