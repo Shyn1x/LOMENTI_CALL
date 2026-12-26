@@ -236,3 +236,29 @@ header > *, #app .step > *, .safety > *, .call-notes > *, .call-helper-panel > *
   #app .faq-item,.choice,.back,.lang,.new-call,
   #quick-tools .quick-tool {transition:none !important}
 }
+
+/* Call controls stay reachable even on compact displays and long branches. */
+.call-toolbar[hidden],.guide-floating[hidden]{display:none!important}
+.call-toolbar{position:sticky;top:7px;z-index:125;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 15px;padding:8px;background:#10251ff5;border:1px solid #94b9a3;border-radius:14px;box-shadow:0 5px 16px #0008;backdrop-filter:blur(16px)}
+.call-toolbar .choice{padding:8px 11px;font-size:12px;line-height:1.2;min-height:34px;white-space:normal;box-shadow:none;border-radius:10px}
+.call-toolbar .choice.active{background:#bcf3c5;color:#142f20;text-shadow:none}
+.guide-floating,.guide-panel-open{position:fixed!important;top:auto!important;bottom:12px!important;right:12px!important;left:auto!important;width:min(430px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:min(65vh,560px)!important;max-height:min(65dvh,560px)!important;min-height:0!important;margin:0!important;overflow:auto!important;z-index:120!important;box-shadow:0 14px 40px #000c!important}
+.guide-floating{background:#10251ff5;border:1px solid #9ed5aa;border-radius:16px;padding:16px;box-sizing:border-box}
+.guide-floating h2{font-size:17px;margin:0 0 9px}
+.guide-floating p{line-height:1.5;margin:0 0 12px}
+.guide-floating .choices{margin-bottom:9px}
+#quick-tools.guide-panel-open{pointer-events:auto!important;padding:5px!important;background:#10251ff5;border-radius:16px}
+#quick-tools.guide-panel-open .quick-tool-body{max-height:min(46vh,400px)}
+.call-notes.guide-panel-open textarea{flex:none!important;height:150px!important;min-height:100px!important}
+.call-notes.guide-panel-open .notes-head{cursor:default}
+.guide-panel-open .safety-drag-handle{cursor:default}
+#app .step{scroll-margin-top:94px}
+@media(min-width:1500px){
+  .safety:not(.guide-panel-open){position:fixed;top:22px;left:16px;right:auto;width:292px;max-height:calc(100vh - 44px);overflow:auto}
+  .call-notes:not(.guide-panel-open){position:fixed;top:22px;right:16px;left:auto;width:292px;max-height:calc(100vh - 145px);overflow:auto;min-height:0}
+}
+@media(max-width:600px){
+  .call-toolbar{gap:4px;padding:6px;top:4px}
+  .call-toolbar .choice{padding:7px 8px;min-height:34px;font-size:11px}
+  #app .step{scroll-margin-top:124px}
+}
