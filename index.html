@@ -424,9 +424,10 @@ body::after{background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.24))!i
  .quick-tools{position:relative!important;right:auto!important;left:auto!important;bottom:auto!important;width:100%!important;max-width:100%!important;margin:18px 0!important;z-index:2}
  .quick-tool-body{max-height:min(50vh,420px)}
 }
-</style><link rel="stylesheet" href="./liquid-glass.css?v=20261122-4"></head><body><main class="wrap"><header><div><div class="brand">LOMENTI <span style="color:white">CALL</span></div><div class="sub" id="tag">Помощник во время разговора</div></div><div class="header-actions"><button class="new-call" id="new-call" type="button">Новый звонок</button><button class="lang" id="lang">RU / LV</button></div></header><div id="app"></div><div class="safety" id="safety" role="note"><div class="safety-drag-handle" id="safety-drag-handle">⋮⋮</div></div><div class="quick-tools" id="quick-tools"><details class="quick-tool" id="quick-objections"><summary id="quick-objections-title">Готовые ответы</summary><div class="quick-tool-body" id="quick-objections-body"></div></details><details class="quick-tool sms-note" id="sms-note"><summary id="sms-title">SMS после звонка</summary><div class="quick-tool-body"><p id="sms-rule"></p><pre id="sms-text"></pre><button id="sms-copy" type="button"></button></div></details></div><aside class="call-notes" aria-label="Call notes"><div class="notes-head"><label id="notes-label" for="call-notes-text">Заметки во время звонка</label><button id="notes-toggle" class="notes-toggle" type="button" aria-expanded="true">Свернуть</button></div><textarea id="call-notes-text" placeholder="Потребности, проблемы, следующий шаг..."></textarea><p id="notes-session-hint" class="notes-session-hint">Нажми «Сохранить», чтобы запись осталась в этом браузере. Не вводи личные данные.</p><div class="notes-actions"><button id="notes-save" type="button">Сохранить</button><button id="notes-open" type="button" aria-expanded="false" aria-controls="notes-archive">Мои заметки</button><button id="notes-clear" type="button">Очистить</button></div><p id="notes-save-status" role="status" aria-live="polite"></p><section class="notes-archive" id="notes-archive" hidden><h3 id="notes-archive-title">Мои заметки</h3><div id="notes-archive-list"></div></section><details class="notes-policy"><summary id="notes-policy-label">Правила заметок и конфиденциальность</summary><small id="notes-hint">Не записывать личные или конфиденциальные данные.</small></details></aside></main><script>
-const data={"ru":{"tag":"Помощник во время разговора","title":"Выбери ситуацию","intro":"Это подсказки, а не текст для чтения. Слушай клиента и выбирай подходящий шаг.","home":"← Главное меню","scenarios":[["Нет сайта вообще","У компании нет собственного сайта"],["Сайт уже есть","У компании есть действующий сайт"],["Сайт требует улучшения","Сайт устарел или неудобен"],["Только AI-чатбот","Консультации и заявки без замены сайта"],["Продолжение после предложения","Клиент уже получил условия или оценку"]],"hello":"У вас есть минутка поговорить?","yes":"Да, удобно","no":"Нет, неудобно","notnow":"Понимаю, не буду отвлекать. Хотите, перезвоню в удобное для вас время?","callback":"Да, перезвоните","noCallback":"Нет, спасибо","callbackEnd":"Хорошо! В какой день и во сколько лучше набрать?","today":"Сегодня позже","tomorrow":"Завтра","otherTime":"Другое время","callbackToday":"Договорились, наберу сегодня. (Валдис: уточни время.)","callbackTomorrow":"Хорошо, наберу завтра. (Валдис: уточни время.)","callbackOther":"Договорились, запишу день и время. Спасибо!","selfContact":"Я сам свяжусь","selfContactText":"Могу прислать примеры или предложение. Если вам удобно, куда лучше отправить? Только то, о чём договорились.","delivery":["Email","WhatsApp","SMS"],"deliveryEnd":["На какой email отправить ссылки?","На какой номер WhatsApp можно отправить ссылки?","На какой номер отправить SMS со ссылками?"],"noCallbackEnd":"Хорошо, не отвлекаю. Хорошего дня!","offer0":"Я посмотрел информацию о вашей компании. Вы занимаетесь [подтверждённые товары или услуги], а отдельного сайта, насколько я понял, пока нет. Я мог бы сделать небольшой сайт с вашими услугами, контактами и возможностью оставить заявку. Вам было бы интересно? (Валдис: используй только проверенные данные. Если сайт не проверен, не утверждай, что его нет. Дай клиенту ответить.)","offer1":"Я посмотрел ваш сайт и заметил [конкретное проверенное наблюдение]. Могу помочь это улучшить без полной переделки. (Валдис: не выдумывай недостатки, выслушай клиента.)","offer2":"Посмотрел ваш сайт и заметил [конкретное проверенное наблюдение]. Могу помочь это исправить и сохранить то, что уже хорошо работает. (Валдис: не критикуй сайт и не выдумывай недостатки.)","interested":"Да, интересно","price":"Сколько стоит?","decline":"Нет, спасибо","declineText":"Понял, спасибо за время! Хорошего дня.","pricing":"Start стоит 50 € в месяц с НДС — 600 € за первый год (480 € за сайт и 120 € за поддержку). Это до 5 страниц, мобильная версия, согласованные формы и языки. Две небольшие правки контента в месяц включены. Домен, хостинг, магазин и крупные функции — отдельно. После года поддержка стоит 50 € в месяц, отказаться можно письменно за 30 дней. Вам подходит такая оплата?","send":"Да, пришлите","askPrice":"Сколько стоит?","later":"Может быть позже","endLead":"Отлично! Куда на рабочую почту отправить то, о чём договорились? Без лишних рассылок.","endLater":"Хорошо, не отвлекаю. Если понадобится, наши контакты на lomenti.lv. Хорошего дня!","channels":["Через социальные сети","По рекомендациям","Через рекламу","Пока никак"],"channelReplies":["Тогда сайт может дополнить соцсети: услуги, цены и контакты будут по одной ссылке.","По одной ссылке можно показать услуги и работы тем, кому вас посоветовали.","После рекламы людям важно быстро найти услуги, цены и контакты. Куда сейчас ведёт реклама?","Понял. А как вас чаще всего находят?"],"continueLabel":"Да, это актуально","notRelevant":"Нет, не актуально","discoveryNext":"Можно собрать услуги, цены, контакты и заявки в одном месте. Для простого сайта подойдёт Start, каталог, запись и AI-бот обсудим отдельно. Возьмём только то, что нужно.","question":"Ответ клиента","finish":"Завершение","disclaimer":"ВАЖНО: ЗВОНИТЬ ТОЛЬКО ПО ПРОВЕРЕННЫМ КОРПОРАТИВНЫМ КОНТАКТАМ С ПОДТВЕРЖДЁННЫМ ОСНОВАНИЕМ ДЛЯ ЗВОНКА. НЕ ЗВОНИТЬ НА ЛИЧНЫЕ И НЕПОДТВЕРЖДЁННЫЕ МОБИЛЬНЫЕ НОМЕРА. ОТСУТСТВИЕ ОТКАЗА НЕ ОЗНАЧАЕТ СОГЛАСИЯ. НЕ НАВЯЗЫВАТЬСЯ И НЕ ВЕСТИ РАЗГОВОР АГРЕССИВНО. В НАЧАЛЕ НАЗВАТЬ СВОЁ ИМЯ И ЦЕЛЬ ЗВОНКА; НЕ ПОВТОРЯТЬ НАЗВАНИЕ LOMENTI БЕЗ НЕОБХОДИМОСТИ. ЕСЛИ СПРАШИВАЮТ, КТО ЗВОНИТ И ОТКУДА, СРАЗУ ЧЕСТНО НАЗВАТЬ LOMENTI. ПРИ ОТКАЗЕ — СРАЗУ ЗАВЕРШИТЬ РАЗГОВОР, ЗАФИКСИРОВАТЬ ОТКАЗ И НЕ ЗВОНИТЬ ПОВТОРНО. НЕ ОБЕЩАТЬ ГАРАНТИРОВАННЫЕ ПРОДАЖИ И НЕ НАЗЫВАТЬ ЦЕНУ БЕЗ ВОПРОСА.","recommendQuestion":"Здорово, что вас рекомендуют. Сайт мог бы помочь: отправили одну ссылку, и клиент сразу видит услуги, работы и контакты. Вам пригодилась бы такая ссылка?","recommendChoices":["Да, хотелось бы","Нет, нас всё устраивает","Не уверен"],"recommendYes":"Тогда могу показать пару примеров, как это выглядит.","recommendUnsure":"Понимаю, решать сразу не нужно. Сайт может просто сократить переписку: всё нужное уже по одной ссылке.","recommendUnsureNext":"Можно собрать услуги, цены и контакты в одном месте. Хотите, пришлю примеры без обязательств?","recommendOffer":["Да, пришлите","Может быть позже","Нет, спасибо"],"recommendLater":"Понимаю, тогда не буду отвлекать. Хорошего дня!","recommendLaterChoices":["Сайт не нужен","Сейчас не время"],"recommendNotNeeded":"Если клиентам и так всё понятно, новый сайт не нужен. Хорошего дня!","recommendNotNow":"Хорошо, вернёмся к этому, если сами захотите. Хорошего дня!","recommendPermission":["Да, можно","Нет, спасибо"],"recommendSms":"На какой рабочий номер отправить SMS? Только согласованные ссылки и контакты.","recommendNo":"Если рекомендации работают, отлично. Не буду предлагать лишнее. Хорошего дня!","socialQuestion":"Понял. А обращений из соцсетей вам хватает? (Валдис: не переспрашивай, если уже знаешь ответ.)","socialOptions":["Хватает","Хотелось бы больше","По-разному"],"socialEnough":"Отлично, тогда ничего менять не нужно. Могу только показать пример страницы, где всё собрано в одном месте, если интересно.","socialMore":"Тогда можно оставить соцсети как есть и улучшить что-то одно. Что вам сейчас важнее? (Валдис: опирайся на ответ клиента.)","socialMoreOptions":["Больше обращений","Удобнее принимать заказы","Лучше показать услуги"],"socialMoreTexts":["Можно сделать страницу с услугами и кнопкой заявки, а ссылку поставить в соцсетях и рекламе. Обращаться будет проще, но рост заявок не гарантирован.","Можно добавить форму с именем, услугой и временем для связи. Если нужен календарь онлайн-записи, оценим отдельно.","Можно собрать услуги, фото работ, примерные цены и контакты на сайте, чтобы клиенту не пришлось искать их в постах."],"socialMixed":"Соцсети могут остаться главным каналом, а сайт — местом для информации или заявок. Что вам важнее?","socialMixedOptions":["Больше стабильности","Удобство клиентов"],"socialMixedTexts":["Посты уходят вниз, а на сайте прайс, график, адрес и услуги всегда доступны по одной ссылке.","С телефона клиент сразу увидит услуги, часы, карту и кнопку связи. Если нужно, добавим согласованную форму заявки."],"socialExamples":"Хотите, пришлю пару примеров? Посмотрите в удобное время.","socialExamplesOptions":["Да, интересно","Не вижу необходимости","Может быть позже"],"socialNoNeed":"Понимаю, если хватает соцсетей, сайт пока не нужен. Хорошего дня!","socialLater":"Хорошо, вернёмся к этому позже, только если вы согласны.","needChoices":["Не вижу пользы","Сейчас хватает клиентов","Не хочу обсуждать"],"needReplies":["Понимаю, не буду убеждать. Спасибо за время!","Отлично, тогда ничего навязывать не буду. Хорошего дня!","Конечно, не отвлекаю. Хорошего дня!"]},"lv":{"tag":"Palīgs sarunas laikā","title":"Izvēlieties situāciju","intro":"Šīs ir atgādnes, nevis teksts lasīšanai. Ieklausies klientā un izvēlies atbilstošo soli.","home":"← Galvenā izvēlne","scenarios":[["Nav mājaslapas","Uzņēmumam nav savas mājaslapas"],["Ir mājaslapa","Uzņēmumam jau ir mājaslapa"],["Mājaslapa jāuzlabo","Esošā mājaslapa ir novecojusi vai neērta"],["Tikai AI čatbots","Konsultācijas un pieteikumi bez mājaslapas maiņas"],["Sarunas turpinājums pēc piedāvājuma","Klients jau saņēmis nosacījumus vai izmaksu aprēķinu"]],"hello":"Vai jums ir brīva minūtīte sarunai?","yes":"Jā, varam","no":"Nē, nav ērti","notnow":"Saprotu, netraucēšu. Vai vēlaties, lai atzvanu jums ērtā laikā?","callback":"Jā, atzvaniet","noCallback":"Nē, paldies","callbackEnd":"Labi! Kurā dienā un cikos labāk piezvanīt?","today":"Vēlāk šodien","tomorrow":"Rīt","otherTime":"Citā laikā","callbackToday":"Sarunāts, piezvanīšu šodien. (Valdi: precizē laiku.)","callbackTomorrow":"Labi, piezvanīšu rīt. (Valdi: precizē laiku.)","callbackOther":"Sarunāts, pierakstīšu dienu un laiku. Paldies!","selfContact":"Es pats sazināšos","selfContactText":"Varu nosūtīt piemērus vai piedāvājumu. Ja jums der, uz kurieni labāk nosūtīt? Tikai to, par ko vienojāmies.","delivery":["E-pasts","WhatsApp","SMS"],"deliveryEnd":["Uz kuru e-pasta adresi nosūtīt saites?","Uz kuru WhatsApp numuru nosūtīt saites?","Uz kuru numuru nosūtīt SMS ar saitēm?"],"noCallbackEnd":"Labi, netraucēšu. Lai jauka diena!","offer0":"Apskatīju informāciju par jūsu uzņēmumu. Jūs piedāvājat [pārbaudītas preces vai pakalpojumi], bet, cik sapratu, savas mājaslapas pagaidām nav. Varētu izveidot nelielu lapu ar pakalpojumiem, kontaktiem un pieteikuma formu. Vai jums tas būtu interesanti? (Valdi: izmanto tikai pārbaudītus datus. Ja neesi pārbaudījis, nesaki, ka mājaslapas nav. Sagaidi atbildi.)","offer1":"Apskatīju jūsu mājaslapu un pamanīju [konkrēts, pārbaudīts novērojums]. Varu palīdzēt to uzlabot bez pilnīgas pārveides. (Valdi: neizdomā trūkumus, uzklausi klientu.)","offer2":"Apskatīju jūsu mājaslapu un pamanīju [konkrēts, pārbaudīts novērojums]. Varu palīdzēt to uzlabot, saglabājot to, kas jau labi darbojas. (Valdi: nekritizē lapu un neizdomā trūkumus.)","interested":"Jā, interesē","price":"Kāda ir cena?","decline":"Nē, paldies","declineText":"Sapratu, paldies par veltīto laiku! Lai jauka diena.","pricing":"Start maksā 50 € mēnesī ar PVN — 600 € pirmajā gadā (480 € par izstrādi un 120 € par atbalstu). Iekļautas līdz 5 lapām, mobilā versija, saskaņotās formas un valodas. Divi nelieli satura labojumi mēnesī. Domēns, hostings, veikals un lielākas funkcijas — atsevišķi. Pēc gada atbalsts maksā 50 € mēnesī, no tā var atteikties, rakstiski brīdinot 30 dienas iepriekš. Vai šāda apmaksa jums der?","send":"Jā, atsūtiet","askPrice":"Cik tas maksā?","later":"Varbūt vēlāk","endLead":"Lieliski! Uz kuru darba e-pastu nosūtīt to, par ko vienojāmies? Bez liekiem sūtījumiem.","endLater":"Labi, netraucēšu. Ja nepieciešams, mūsu kontakti ir lomenti.lv. Lai jauka diena!","channels":["Sociālajos tīklos","Pēc ieteikumiem","Ar reklāmu","Pagaidām nekā"],"channelReplies":["Tad mājaslapa var papildināt sociālos tīklus: pakalpojumi, cenas un kontakti vienā saitē.","Ar vienu saiti var parādīt pakalpojumus un darbus tiem, kam jūs ieteikuši.","Pēc reklāmas cilvēkiem ir svarīgi ātri atrast pakalpojumus, cenas un kontaktus. Kur šobrīd ved reklāma?","Sapratu. Kā jūs visbiežāk atrod?"],"continueLabel":"Jā, tas ir aktuāli","notRelevant":"Nē, nav aktuāli","discoveryNext":"Varam apkopot pakalpojumus, cenas, kontaktus un pieteikumus vienuviet. Vienkāršai lapai der Start; katalogu, rezervāciju un AI botu apspriedīsim atsevišķi. Izvēlēsimies tikai vajadzīgo.","question":"Klienta atbilde","finish":"Noslēgums","disclaimer":"SVARĪGI: ZVANĪT TIKAI PĀRBAUDĪTIEM UZŅĒMUMU KONTAKTIEM AR APSTIPRINĀTU PAMATU ZVANAM. NEZVANĪT UZ PRIVĀTIEM VAI NEAPSTIPRINĀTIEM MOBILAJIEM NUMURIEM. ATTEIKUMA NEESAMĪBA NAV PIEKRIŠANA. NEUZBĀZTIES UN NERUNĀT AGRESĪVI. SARUNAS SĀKUMĀ NOSAUKT SAVU VĀRDU UN ZVANA MĒRĶI; BEZ VAJADZĪBAS NEATKĀRTOT LOMENTI NOSAUKUMU. JA JAUTĀ, KAS UN NO KURIENES ZVANA, NEKAVĒJOTIES GODĪGI NOSAUKT LOMENTI. ATTEIKUMA GADĪJUMĀ NEKAVĒJOTIES BEIGT SARUNU, FIKSĒT ATTEIKUMU UN VAIRS NEZVANĪT. NESOLĪT GARANTĒTU PĀRDOŠANAS REZULTĀTU UN NENOSAUKT CENU, JA KLIENTS TO NAV JAUTĀJIS.","recommendQuestion":"Labi, ka jūs iesaka. Mājaslapa varētu palīdzēt: nosūtāt vienu saiti, un klients uzreiz redz pakalpojumus, darbus un kontaktus. Vai jums tā noderētu?","recommendChoices":["Jā, vēlētos","Nē, viss apmierina","Neesmu pārliecināts"],"recommendYes":"Tad varu parādīt pāris piemērus, kā tas izskatās.","recommendUnsure":"Saprotu, nav uzreiz jāizlemj. Mājaslapa var vienkārši samazināt saraksti: viss vajadzīgais jau vienā saitē.","recommendUnsureNext":"Pakalpojumus, cenas un kontaktus var apkopot vienuviet. Vai nosūtīt piemērus bez saistībām?","recommendOffer":["Jā, atsūtiet","Varbūt vēlāk","Nē, paldies"],"recommendLater":"Saprotu, tad netraucēšu. Lai jauka diena!","recommendLaterChoices":["Mājaslapa nav vajadzīga","Šobrīd nav īstais laiks"],"recommendNotNeeded":"Ja klientiem tāpat viss ir skaidrs, jauna lapa nav vajadzīga. Lai jauka diena!","recommendNotNow":"Labi, atgriezīsimies pie tā, ja paši vēlēsieties. Lai jauka diena!","recommendPermission":["Jā, drīkst","Nē, paldies"],"recommendSms":"Uz kuru darba numuru nosūtīt SMS? Tikai saskaņotās saites un kontaktus.","recommendNo":"Ja ieteikumi darbojas, lieliski. Nepiedāvāšu neko lieku. Lai jauka diena!","socialQuestion":"Sapratu. Vai pietiek ar pieteikumiem no sociālajiem tīkliem? (Valdi: nepārjautā, ja atbildi jau zini.)","socialOptions":["Pietiek","Gribētos vairāk","Dažādi"],"socialEnough":"Lieliski, tad nekas nav jāmaina. Varu tikai parādīt lapas piemēru, kur viss ir vienuviet, ja interesē.","socialMore":"Tad varam saglabāt sociālos tīklus un uzlabot vienu lietu. Kas jums šobrīd ir svarīgāks? (Valdi: balsties uz klienta atbildi.)","socialMoreOptions":["Vairāk pieprasījumu","Ērtāk pieņemt pasūtījumus","Labāk parādīt pakalpojumus"],"socialMoreTexts":["Varam izveidot lapu ar pakalpojumiem un pieteikuma pogu, saiti ievietojot sociālajos tīklos un reklāmā. Pieteikties būs ērtāk, taču pieteikumu pieaugumu negarantējam.","Varam pievienot formu ar vārdu, pakalpojumu un saziņas laiku. Ja vajag tiešsaistes rezervāciju ar kalendāru, novērtēsim atsevišķi.","Varam apkopot pakalpojumus, darbu foto, aptuvenās cenas un kontaktus, lai klientam tas nav jāmeklē ierakstos."],"socialMixed":"Sociālie tīkli var palikt galvenais kanāls, bet mājaslapa — vieta informācijai vai pieteikumiem. Kas jums svarīgāks?","socialMixedOptions":["Stabilākus pieprasījumus","Klientu ērtības"],"socialMixedTexts":["Ieraksti pazūd plūsmā, bet lapā cenrādis, darba laiks, adrese un pakalpojumi vienmēr pieejami vienā saitē.","Telefonā klients uzreiz redzēs pakalpojumus, darba laiku, karti un saziņas pogu. Ja vajag, pievienosim saskaņotu pieteikuma formu."],"socialExamples":"Vai nosūtīt pāris piemērus? Apskatīsiet sev ērtā laikā.","socialExamplesOptions":["Jā, interesē","Neredzu vajadzību","Varbūt vēlāk"],"socialNoNeed":"Saprotu, ja pietiek ar sociālajiem tīkliem, mājaslapa pagaidām nav vajadzīga. Lai jauka diena!","socialLater":"Labi, atgriezīsimies pie tā vēlāk, tikai ar jūsu piekrišanu.","needChoices":["Neredzu ieguvumu","Klientu šobrīd pietiek","Nevēlos apspriest"],"needReplies":["Saprotu, nepārliecināšu. Paldies par laiku!","Lieliski, tad neko neuzspiedīšu. Lai jauka diena!","Protams, netraucēšu. Lai jauka diena!"]}};
+</style><link rel="stylesheet" href="./liquid-glass.css?v=20261226-5"></head><body><main class="wrap"><header><div><div class="brand">LOMENTI <span style="color:white">CALL</span></div><div class="sub" id="tag">Помощник во время разговора</div></div><div class="header-actions"><button class="new-call" id="new-call" type="button">Новый звонок</button><button class="lang" id="lang">RU / LV</button></div></header><nav id="call-toolbar" class="call-toolbar" aria-label="Инструменты звонка" hidden></nav><aside id="guide-floating" class="guide-floating" hidden></aside><div id="app"></div><div class="safety" id="safety" role="note"><div class="safety-drag-handle" id="safety-drag-handle">⋮⋮</div></div><div class="quick-tools" id="quick-tools"><details class="quick-tool" id="quick-objections"><summary id="quick-objections-title">Готовые ответы</summary><div class="quick-tool-body" id="quick-objections-body"></div></details><details class="quick-tool sms-note" id="sms-note"><summary id="sms-title">SMS после звонка</summary><div class="quick-tool-body"><p id="sms-rule"></p><pre id="sms-text"></pre><button id="sms-copy" type="button"></button></div></details></div><aside class="call-notes" aria-label="Call notes"><div class="notes-head"><label id="notes-label" for="call-notes-text">Заметки во время звонка</label><button id="notes-toggle" class="notes-toggle" type="button" aria-expanded="true">Свернуть</button></div><textarea id="call-notes-text" placeholder="Потребности, проблемы, следующий шаг..."></textarea><p id="notes-session-hint" class="notes-session-hint">Нажми «Сохранить», чтобы запись осталась в этом браузере. Не вводи личные данные.</p><div class="notes-actions"><button id="notes-save" type="button">Сохранить</button><button id="notes-open" type="button" aria-expanded="false" aria-controls="notes-archive">Мои заметки</button><button id="notes-clear" type="button">Очистить</button></div><p id="notes-save-status" role="status" aria-live="polite"></p><section class="notes-archive" id="notes-archive" hidden><h3 id="notes-archive-title">Мои заметки</h3><div id="notes-archive-list"></div></section><details class="notes-policy"><summary id="notes-policy-label">Правила заметок и конфиденциальность</summary><small id="notes-hint">Не записывать личные или конфиденциальные данные.</small></details></aside></main><script>
+const data={"ru":{"tag":"Помощник во время разговора","title":"Выбери ситуацию","intro":"Это подсказки, а не текст для чтения. Слушай клиента и выбирай подходящий шаг.","home":"← Главное меню","scenarios":[["Нет сайта","У компании нет собственного сайта"],["Сайт уже есть","У компании есть действующий сайт"],["Сайт требует улучшения","Сайт устарел или неудобен"],["Только AI-чатбот","Консультации и заявки без замены сайта"],["Продолжение после предложения","Клиент уже получил условия или оценку"]],"hello":"У вас есть минутка поговорить?","yes":"Да, удобно","no":"Нет, неудобно","notnow":"Понимаю, не буду отвлекать. Хотите, перезвоню в удобное для вас время?","callback":"Да, перезвоните","noCallback":"Нет, спасибо","callbackEnd":"Хорошо! В какой день и во сколько лучше набрать?","today":"Сегодня позже","tomorrow":"Завтра","otherTime":"Другое время","callbackToday":"Договорились, наберу сегодня. (Валдис: уточни время.)","callbackTomorrow":"Хорошо, наберу завтра. (Валдис: уточни время.)","callbackOther":"Договорились, запишу день и время. Спасибо!","selfContact":"Я сам свяжусь","selfContactText":"Могу прислать примеры или предложение. Если вам удобно, куда лучше отправить? Только то, о чём договорились.","delivery":["Email","WhatsApp","SMS"],"deliveryEnd":["На какой email отправить ссылки?","На какой номер WhatsApp можно отправить ссылки?","На какой номер отправить SMS со ссылками?"],"noCallbackEnd":"Хорошо, не отвлекаю. Хорошего дня!","offer0":"Я посмотрел информацию о вашей компании. Вы занимаетесь [подтверждённые товары или услуги], а отдельного сайта, насколько я понял, пока нет. Я мог бы сделать небольшой сайт с вашими услугами, контактами и возможностью оставить заявку. Вам было бы интересно? (Валдис: используй только проверенные данные. Если сайт не проверен, не утверждай, что его нет. Дай клиенту ответить.)","offer1":"Я посмотрел ваш сайт и заметил [конкретное проверенное наблюдение]. Могу помочь это улучшить без полной переделки. (Валдис: не выдумывай недостатки, выслушай клиента.)","offer2":"Посмотрел ваш сайт и заметил [конкретное проверенное наблюдение]. Могу помочь это исправить и сохранить то, что уже хорошо работает. (Валдис: не критикуй сайт и не выдумывай недостатки.)","interested":"Да, интересно","price":"Сколько стоит?","decline":"Нет, спасибо","declineText":"Понял, спасибо за время! Хорошего дня.","pricing":"Start стоит 50 € в месяц с НДС — 600 € за первый год (480 € за сайт и 120 € за поддержку). Это до 5 страниц, мобильная версия, согласованные формы и языки. Две небольшие правки контента в месяц включены. Домен, хостинг, магазин и крупные функции — отдельно. После года поддержка стоит 50 € в месяц, отказаться можно письменно за 30 дней. Вам подходит такая оплата?","send":"Да, пришлите","askPrice":"Сколько стоит?","later":"Может быть позже","endLead":"Отлично! Куда на рабочую почту отправить то, о чём договорились? Без лишних рассылок.","endLater":"Хорошо, не отвлекаю. Если понадобится, наши контакты на lomenti.lv. Хорошего дня!","channels":["Через социальные сети","По рекомендациям","Через рекламу","Пока никак"],"channelReplies":["Тогда сайт может дополнить соцсети: услуги, цены и контакты будут по одной ссылке.","По одной ссылке можно показать услуги и работы тем, кому вас посоветовали.","После рекламы людям важно быстро найти услуги, цены и контакты. Куда сейчас ведёт реклама?","Понял. А как вас чаще всего находят?"],"continueLabel":"Да, это актуально","notRelevant":"Нет, не актуально","discoveryNext":"Можно собрать услуги, цены, контакты и заявки в одном месте. Для простого сайта подойдёт Start, каталог, запись и AI-бот обсудим отдельно. Возьмём только то, что нужно.","question":"Ответ клиента","finish":"Завершение","disclaimer":"ВАЖНО: ЗВОНИТЬ ТОЛЬКО ПО ПРОВЕРЕННЫМ КОРПОРАТИВНЫМ КОНТАКТАМ С ПОДТВЕРЖДЁННЫМ ОСНОВАНИЕМ ДЛЯ ЗВОНКА. НЕ ЗВОНИТЬ НА ЛИЧНЫЕ И НЕПОДТВЕРЖДЁННЫЕ МОБИЛЬНЫЕ НОМЕРА. ОТСУТСТВИЕ ОТКАЗА НЕ ОЗНАЧАЕТ СОГЛАСИЯ. НЕ НАВЯЗЫВАТЬСЯ И НЕ ВЕСТИ РАЗГОВОР АГРЕССИВНО. В НАЧАЛЕ НАЗВАТЬ СВОЁ ИМЯ И ЦЕЛЬ ЗВОНКА; НЕ ПОВТОРЯТЬ НАЗВАНИЕ LOMENTI БЕЗ НЕОБХОДИМОСТИ. ЕСЛИ СПРАШИВАЮТ, КТО ЗВОНИТ И ОТКУДА, СРАЗУ ЧЕСТНО НАЗВАТЬ LOMENTI. ПРИ ОТКАЗЕ — СРАЗУ ЗАВЕРШИТЬ РАЗГОВОР, ЗАФИКСИРОВАТЬ ОТКАЗ И НЕ ЗВОНИТЬ ПОВТОРНО. НЕ ОБЕЩАТЬ ГАРАНТИРОВАННЫЕ ПРОДАЖИ И НЕ НАЗЫВАТЬ ЦЕНУ БЕЗ ВОПРОСА.","recommendQuestion":"Здорово, что вас рекомендуют. Сайт мог бы помочь: отправили одну ссылку, и клиент сразу видит услуги, работы и контакты. Вам пригодилась бы такая ссылка?","recommendChoices":["Да, хотелось бы","Нет, нас всё устраивает","Не уверен"],"recommendYes":"Тогда могу показать пару примеров, как это выглядит.","recommendUnsure":"Понимаю, решать сразу не нужно. Вам помогла бы одна ссылка, чтобы меньше объяснять клиентам в переписке?","recommendUnsureNext":"Могу показать пару примеров без обязательств.","recommendOffer":["Да, покажите","Может быть позже","Нет, спасибо"],"recommendLater":"Понимаю, тогда не буду отвлекать. Хорошего дня!","recommendLaterChoices":["Сайт не нужен","Сейчас не время"],"recommendNotNeeded":"Если клиентам и так всё понятно, новый сайт не нужен. Хорошего дня!","recommendNotNow":"Хорошо, вернёмся к этому, если сами захотите. Хорошего дня!","recommendPermission":["Да, можно","Нет, спасибо"],"recommendSms":"На какой рабочий номер отправить SMS? Только согласованные ссылки и контакты.","recommendNo":"Если рекомендации работают, отлично. Не буду предлагать лишнее. Хорошего дня!","socialQuestion":"Понял. А обращений из соцсетей вам хватает? (Валдис: не переспрашивай, если уже знаешь ответ.)","socialOptions":["Хватает","Хотелось бы больше","По-разному"],"socialEnough":"Отлично, тогда ничего менять не нужно. Могу только показать пример страницы, где всё собрано в одном месте, если интересно.","socialMore":"Тогда можно оставить соцсети как есть и улучшить что-то одно. Что вам сейчас важнее? (Валдис: опирайся на ответ клиента.)","socialMoreOptions":["Больше обращений","Удобнее принимать заказы","Лучше показать услуги"],"socialMoreTexts":["Можно сделать страницу с услугами и кнопкой заявки, а ссылку поставить в соцсетях и рекламе. Обращаться будет проще, но рост заявок не гарантирован.","Можно добавить форму с именем, услугой и временем для связи. Если нужен календарь онлайн-записи, оценим отдельно.","Можно собрать услуги, фото работ, примерные цены и контакты на сайте, чтобы клиенту не пришлось искать их в постах."],"socialMixed":"Соцсети могут остаться главным каналом, а сайт — местом для информации или заявок. Что вам важнее?","socialMixedOptions":["Больше стабильности","Удобство клиентов"],"socialMixedTexts":["Посты уходят вниз, а на сайте прайс, график, адрес и услуги всегда доступны по одной ссылке.","С телефона клиент сразу увидит услуги, часы, карту и кнопку связи. Если нужно, добавим согласованную форму заявки."],"socialExamples":"Могу показать пару примеров. Посмотрите, когда удобно.","socialExamplesOptions":["Да, интересно","Не вижу необходимости","Может быть позже"],"socialNoNeed":"Понимаю, если хватает соцсетей, сайт пока не нужен. Хорошего дня!","socialLater":"Хорошо, вернёмся к этому позже, только если вы согласны.","needChoices":["Не вижу пользы","Сейчас хватает клиентов","Не хочу обсуждать"],"needReplies":["Понимаю, не буду убеждать. Спасибо за время!","Отлично, тогда ничего навязывать не буду. Хорошего дня!","Конечно, не отвлекаю. Хорошего дня!"]},"lv":{"tag":"Palīgs sarunas laikā","title":"Izvēlieties situāciju","intro":"Šīs ir atgādnes, nevis teksts lasīšanai. Ieklausies klientā un izvēlies atbilstošo soli.","home":"← Galvenā izvēlne","scenarios":[["Nav mājaslapas","Uzņēmumam nav savas mājaslapas"],["Ir mājaslapa","Uzņēmumam jau ir mājaslapa"],["Mājaslapa jāuzlabo","Esošā mājaslapa ir novecojusi vai neērta"],["Tikai AI čatbots","Konsultācijas un pieteikumi bez mājaslapas maiņas"],["Sarunas turpinājums pēc piedāvājuma","Klients jau saņēmis nosacījumus vai izmaksu aprēķinu"]],"hello":"Vai jums ir brīva minūtīte sarunai?","yes":"Jā, varam","no":"Nē, nav ērti","notnow":"Saprotu, netraucēšu. Vai vēlaties, lai atzvanu jums ērtā laikā?","callback":"Jā, atzvaniet","noCallback":"Nē, paldies","callbackEnd":"Labi! Kurā dienā un cikos labāk piezvanīt?","today":"Vēlāk šodien","tomorrow":"Rīt","otherTime":"Citā laikā","callbackToday":"Sarunāts, piezvanīšu šodien. (Valdi: precizē laiku.)","callbackTomorrow":"Labi, piezvanīšu rīt. (Valdi: precizē laiku.)","callbackOther":"Sarunāts, pierakstīšu dienu un laiku. Paldies!","selfContact":"Es pats sazināšos","selfContactText":"Varu nosūtīt piemērus vai piedāvājumu. Ja jums der, uz kurieni labāk nosūtīt? Tikai to, par ko vienojāmies.","delivery":["E-pasts","WhatsApp","SMS"],"deliveryEnd":["Uz kuru e-pasta adresi nosūtīt saites?","Uz kuru WhatsApp numuru nosūtīt saites?","Uz kuru numuru nosūtīt SMS ar saitēm?"],"noCallbackEnd":"Labi, netraucēšu. Lai jauka diena!","offer0":"Apskatīju informāciju par jūsu uzņēmumu. Jūs piedāvājat [pārbaudītas preces vai pakalpojumi], bet, cik sapratu, savas mājaslapas pagaidām nav. Varētu izveidot nelielu lapu ar pakalpojumiem, kontaktiem un pieteikuma formu. Vai jums tas būtu interesanti? (Valdi: izmanto tikai pārbaudītus datus. Ja neesi pārbaudījis, nesaki, ka mājaslapas nav. Sagaidi atbildi.)","offer1":"Apskatīju jūsu mājaslapu un pamanīju [konkrēts, pārbaudīts novērojums]. Varu palīdzēt to uzlabot bez pilnīgas pārveides. (Valdi: neizdomā trūkumus, uzklausi klientu.)","offer2":"Apskatīju jūsu mājaslapu un pamanīju [konkrēts, pārbaudīts novērojums]. Varu palīdzēt to uzlabot, saglabājot to, kas jau labi darbojas. (Valdi: nekritizē lapu un neizdomā trūkumus.)","interested":"Jā, interesē","price":"Kāda ir cena?","decline":"Nē, paldies","declineText":"Sapratu, paldies par veltīto laiku! Lai jauka diena.","pricing":"Start maksā 50 € mēnesī ar PVN — 600 € pirmajā gadā (480 € par izstrādi un 120 € par atbalstu). Iekļautas līdz 5 lapām, mobilā versija, saskaņotās formas un valodas. Divi nelieli satura labojumi mēnesī. Domēns, hostings, veikals un lielākas funkcijas — atsevišķi. Pēc gada atbalsts maksā 50 € mēnesī, no tā var atteikties, rakstiski brīdinot 30 dienas iepriekš. Vai šāda apmaksa jums der?","send":"Jā, atsūtiet","askPrice":"Cik tas maksā?","later":"Varbūt vēlāk","endLead":"Lieliski! Uz kuru darba e-pastu nosūtīt to, par ko vienojāmies? Bez liekiem sūtījumiem.","endLater":"Labi, netraucēšu. Ja nepieciešams, mūsu kontakti ir lomenti.lv. Lai jauka diena!","channels":["Sociālajos tīklos","Pēc ieteikumiem","Ar reklāmu","Pagaidām nekā"],"channelReplies":["Tad mājaslapa var papildināt sociālos tīklus: pakalpojumi, cenas un kontakti vienā saitē.","Ar vienu saiti var parādīt pakalpojumus un darbus tiem, kam jūs ieteikuši.","Pēc reklāmas cilvēkiem ir svarīgi ātri atrast pakalpojumus, cenas un kontaktus. Kur šobrīd ved reklāma?","Sapratu. Kā jūs visbiežāk atrod?"],"continueLabel":"Jā, tas ir aktuāli","notRelevant":"Nē, nav aktuāli","discoveryNext":"Varam apkopot pakalpojumus, cenas, kontaktus un pieteikumus vienuviet. Vienkāršai lapai der Start; katalogu, rezervāciju un AI botu apspriedīsim atsevišķi. Izvēlēsimies tikai vajadzīgo.","question":"Klienta atbilde","finish":"Noslēgums","disclaimer":"SVARĪGI: ZVANĪT TIKAI PĀRBAUDĪTIEM UZŅĒMUMU KONTAKTIEM AR APSTIPRINĀTU PAMATU ZVANAM. NEZVANĪT UZ PRIVĀTIEM VAI NEAPSTIPRINĀTIEM MOBILAJIEM NUMURIEM. ATTEIKUMA NEESAMĪBA NAV PIEKRIŠANA. NEUZBĀZTIES UN NERUNĀT AGRESĪVI. SARUNAS SĀKUMĀ NOSAUKT SAVU VĀRDU UN ZVANA MĒRĶI; BEZ VAJADZĪBAS NEATKĀRTOT LOMENTI NOSAUKUMU. JA JAUTĀ, KAS UN NO KURIENES ZVANA, NEKAVĒJOTIES GODĪGI NOSAUKT LOMENTI. ATTEIKUMA GADĪJUMĀ NEKAVĒJOTIES BEIGT SARUNU, FIKSĒT ATTEIKUMU UN VAIRS NEZVANĪT. NESOLĪT GARANTĒTU PĀRDOŠANAS REZULTĀTU UN NENOSAUKT CENU, JA KLIENTS TO NAV JAUTĀJIS.","recommendQuestion":"Labi, ka jūs iesaka. Mājaslapa varētu palīdzēt: nosūtāt vienu saiti, un klients uzreiz redz pakalpojumus, darbus un kontaktus. Vai jums tā noderētu?","recommendChoices":["Jā, vēlētos","Nē, viss apmierina","Neesmu pārliecināts"],"recommendYes":"Tad varu parādīt pāris piemērus, kā tas izskatās.","recommendUnsure":"Saprotu, nav uzreiz jāizlemj. Vai viena saite palīdzētu mazāk skaidrot klientiem sarakstē?","recommendUnsureNext":"Varu parādīt pāris piemērus bez saistībām.","recommendOffer":["Jā, parādiet","Varbūt vēlāk","Nē, paldies"],"recommendLater":"Saprotu, tad netraucēšu. Lai jauka diena!","recommendLaterChoices":["Mājaslapa nav vajadzīga","Šobrīd nav īstais laiks"],"recommendNotNeeded":"Ja klientiem tāpat viss ir skaidrs, jauna lapa nav vajadzīga. Lai jauka diena!","recommendNotNow":"Labi, atgriezīsimies pie tā, ja paši vēlēsieties. Lai jauka diena!","recommendPermission":["Jā, drīkst","Nē, paldies"],"recommendSms":"Uz kuru darba numuru nosūtīt SMS? Tikai saskaņotās saites un kontaktus.","recommendNo":"Ja ieteikumi darbojas, lieliski. Nepiedāvāšu neko lieku. Lai jauka diena!","socialQuestion":"Sapratu. Vai pietiek ar pieteikumiem no sociālajiem tīkliem? (Valdi: nepārjautā, ja atbildi jau zini.)","socialOptions":["Pietiek","Gribētos vairāk","Dažādi"],"socialEnough":"Lieliski, tad nekas nav jāmaina. Varu tikai parādīt lapas piemēru, kur viss ir vienuviet, ja interesē.","socialMore":"Tad varam saglabāt sociālos tīklus un uzlabot vienu lietu. Kas jums šobrīd ir svarīgāks? (Valdi: balsties uz klienta atbildi.)","socialMoreOptions":["Vairāk pieprasījumu","Ērtāk pieņemt pasūtījumus","Labāk parādīt pakalpojumus"],"socialMoreTexts":["Varam izveidot lapu ar pakalpojumiem un pieteikuma pogu, saiti ievietojot sociālajos tīklos un reklāmā. Pieteikties būs ērtāk, taču pieteikumu pieaugumu negarantējam.","Varam pievienot formu ar vārdu, pakalpojumu un saziņas laiku. Ja vajag tiešsaistes rezervāciju ar kalendāru, novērtēsim atsevišķi.","Varam apkopot pakalpojumus, darbu foto, aptuvenās cenas un kontaktus, lai klientam tas nav jāmeklē ierakstos."],"socialMixed":"Sociālie tīkli var palikt galvenais kanāls, bet mājaslapa — vieta informācijai vai pieteikumiem. Kas jums svarīgāks?","socialMixedOptions":["Stabilākus pieprasījumus","Klientu ērtības"],"socialMixedTexts":["Ieraksti pazūd plūsmā, bet lapā cenrādis, darba laiks, adrese un pakalpojumi vienmēr pieejami vienā saitē.","Telefonā klients uzreiz redzēs pakalpojumus, darba laiku, karti un saziņas pogu. Ja vajag, pievienosim saskaņotu pieteikuma formu."],"socialExamples":"Varu parādīt pāris piemērus. Apskatīsiet sev ērtā laikā.","socialExamplesOptions":["Jā, interesē","Neredzu vajadzību","Varbūt vēlāk"],"socialNoNeed":"Saprotu, ja pietiek ar sociālajiem tīkliem, mājaslapa pagaidām nav vajadzīga. Lai jauka diena!","socialLater":"Labi, atgriezīsimies pie tā vēlāk, tikai ar jūsu piekrišanu.","needChoices":["Neredzu ieguvumu","Klientu šobrīd pietiek","Nevēlos apspriest"],"needReplies":["Saprotu, nepārliecināšu. Paldies par laiku!","Lieliski, tad neko neuzspiedīšu. Lai jauka diena!","Protams, netraucēšu. Lai jauka diena!"]}};
 let language='ru',scenario=null,path=[],openingStage=0;
+let openingScenario=null,switchedScenario=false,activeGuideTool=null,startPriceShown=false;
 const app=document.getElementById('app');
 const notesField=document.getElementById('call-notes-text');
 // One-time migration: show existing notes, then remove the previous persistent copy.
@@ -456,10 +457,18 @@ function renderSmsNote(){const x=smsTemplates[language];document.getElementById(
 document.getElementById('sms-copy').addEventListener('click',async()=>{const x=smsTemplates[language];try{await navigator.clipboard.writeText(x.text);document.getElementById('sms-copy').textContent=x.copied;}catch{const el=document.getElementById('sms-text');const range=document.createRange();range.selectNodeContents(el);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);}});
 const t=()=>data[language];
 document.getElementById('lang').onclick=()=>{language=language==='ru'?'lv':'ru';document.documentElement.lang=language;render()};
-document.getElementById('new-call').onclick=()=>{window.faqOpen=false;scenario=null;path=[];openingStage=0;universalPriceOpen=false;explicitDecline=false;selectedObjection=-1;selectedOutcome=-1;render();window.scrollTo({top:0,behavior:'smooth'})};
+function resetCallToMenu(){
+ const ru=language==='ru',draft=notesField.value.trim();
+ if(draft && draft!==String(window.guideLastSavedText||'').trim() && !confirm(ru?'Заметка не сохранена. Начать новый звонок без неё?':'Piezīme nav saglabāta. Sākt jaunu zvanu bez tās?'))return;
+ notesField.value='';window.guideLastSavedText='';try{sessionStorage.removeItem('lomenti-call-draft')}catch(e){}
+ document.getElementById('notes-save-status').textContent='';
+ document.getElementById('notes-archive').hidden=true;document.getElementById('notes-open').setAttribute('aria-expanded','false');
+ window.faqOpen=false;scenario=null;openingScenario=null;path=[];openingStage=0;switchedScenario=false;startPriceShown=false;activeGuideTool=null;explicitDecline=false;selectedObjection=-1;selectedOutcome=-1;render();window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('new-call').onclick=resetCallToMenu;
 
 function button(text,fn,active=false){const b=document.createElement('button');b.className='choice'+(active?' active':'');b.textContent=text;b.onclick=fn;return b}
-function step(label,phrase,choices,level){const s=document.createElement('section');s.className='step';const e=document.createElement('div');e.className='eyebrow';e.textContent=label;s.append(e);const p=document.createElement('p');p.textContent=phrase;s.append(p);if(choices.length){const c=document.createElement('div');c.className='choices';for(const [text,key] of choices){const btn=button(text,()=>{if(['companyYes','companyWrong','personYes','personOther','wrongNumber','companyStaff'].includes(key)){chooseOpening(key);return}if(isNoThanks(text)){explicitDecline=true;render();scrollToCurrentStep();return}explicitDecline=false;path=path.slice(0,level);path.push(key);render();scrollToCurrentStep()},path[level]===key);btn.dataset.choiceKey=key;c.append(btn)}s.append(c)}return s}
+function step(label,phrase,choices,level){const s=document.createElement('section');s.className='step';const e=document.createElement('div');e.className='eyebrow';e.textContent=label;s.append(e);const p=document.createElement('p');p.textContent=phrase;s.append(p);if(choices.length){const c=document.createElement('div');c.className='choices';for(const [text,key] of choices){const btn=button(text,()=>{activeGuideTool=null;if(['companyYes','companyWrong','personYes','personOther','wrongNumber','companyStaff'].includes(key)){chooseOpening(key);return}if(isNoThanks(text)){explicitDecline=true;render();scrollToCurrentStep();return}explicitDecline=false;path=path.slice(0,level);path.push(key);render();scrollToCurrentStep()},path[level]===key);btn.dataset.choiceKey=key;c.append(btn)}s.append(c)}return s}
 function updateVisibleStepNumbers(){
  // In the opening, only the active question is visible; its number still advances.
  const start=1;
@@ -490,7 +499,7 @@ function followUpSchedule(parent,level){
 }
 function followUpChoice(parent,level,phrase){
  const ru=language==='ru',x=t();
- parent.append(step(String(level+1).padStart(2,'0'),phrase||(ru?'Когда вам удобно обсудить детали? Можем и письменно, если так удобнее.':'Kad jums ērti apspriest detaļas? Varam arī rakstiski, ja tā ērtāk.'),ru?[['Согласовать время','followSchedule'],['Отвечу сам, письменно или по телефону','followSelf'],['Нет, спасибо','followStop']]:[['Vienoties par laiku','followSchedule'],['Atbildēšu pats, rakstiski vai pa tālruni','followSelf'],['Nē, paldies','followStop']],level));
+ parent.append(step(String(level+1).padStart(2,'0'),phrase||(ru?'Можем продолжить позже — как вам удобнее?':'Varam turpināt vēlāk — kā jums ērtāk?'),ru?[['Согласовать время','followSchedule'],['Отвечу сам, письменно или по телефону','followSelf'],['Нет, спасибо','followStop']]:[['Vienoties par laiku','followSchedule'],['Atbildēšu pats, rakstiski vai pa tālruni','followSelf'],['Nē, paldies','followStop']],level));
  if(!path[level])return;
  const b=branch(parent);
  if(path[level]==='followSchedule')followUpSchedule(b,level+1);
@@ -506,15 +515,28 @@ function contactNext(parent,level,phrase,offerFollowUp=true){
 }
 function appendStartClosing(parent,level){
  const ru=language==='ru';
- contactNext(parent,level,ru?'Отлично! Давайте уточним детали сайта. Если вы согласны, пришлю условия и проект договора на рабочую почту. Вы сможете всё проверить. Первый счёт — после согласования и подписания договора. На какую рабочую почту отправить? (Валдис: согласие на документы не означает договор или оплату.)':'Lieliski! Precizēsim mājaslapas detaļas. Ja piekrītat, nosūtīšu nosacījumus un līguma projektu uz darba e-pastu. Varēsiet visu pārbaudīt. Pirmais rēķins — pēc līguma saskaņošanas un parakstīšanas. Uz kuru darba e-pastu nosūtīt? (Valdi: piekrišana saņemt dokumentus nenozīmē līgumu vai apmaksu.)');
+ contactNext(parent,level,ru?'Отлично! Давайте уточним детали сайта. Если вы согласны, пришлю условия и проект договора на рабочую почту. Вы сможете всё проверить. Первый счёт — после согласования и подписания договора. На какую рабочую почту отправить? (Валдис: если почта уже согласована, не переспрашивай. Согласие на документы не означает договор или оплату.)':'Lieliski! Precizēsim mājaslapas detaļas. Ja piekrītat, nosūtīšu nosacījumus un līguma projektu uz darba e-pastu. Varēsiet visu pārbaudīt. Pirmais rēķins — pēc līguma saskaņošanas un parakstīšanas. Uz kuru darba e-pastu nosūtīt? (Valdi: ja e-pasts jau saskaņots, nepārjautā. Piekrišana saņemt dokumentus nenozīmē līgumu vai apmaksu.)');
+}
+function appendScopeNext(parent,level){
+ const ru=language==='ru',x=t();
+ parent.append(step(String(level+1).padStart(2,'0'),ru?'Отлично! Давайте уточним, что должно быть на сайте, и согласуем следующий шаг. (Валдис: уточни только недостающие страницы, функции и языки.)':'Lieliski! Precizēsim, kas nepieciešams mājaslapā, un vienosimies par nākamo soli. (Valdi: precizē tikai trūkstošās lapas, funkcijas un valodas.)',ru?[['Задача согласована, готов получить документы','scopeReady'],['Пришлите предложение','scopeOffer'],['Нужно время','scopeLater'],[x.decline,'scopeStop']]:[['Uzdevums saskaņots, gatavs saņemt dokumentus','scopeReady'],['Atsūtiet piedāvājumu','scopeOffer'],['Vajag laiku','scopeLater'],[x.decline,'scopeStop']],level));
+ if(!path[level])return;
+ const b=branch(parent);
+ if(path[level]==='scopeReady')appendStartClosing(b,level+1);
+ else if(path[level]==='scopeOffer')appendEstimateDelivery(b,level+1,'startOffer');
+ else if(path[level]==='scopeLater')followUpChoice(b,level+1,ru?'Хотите продолжить позже?':'Vai vēlaties turpināt vēlāk?');
+ else b.append(step(x.finish,x.declineText,[],level+1));
 }
 function appendEstimateDelivery(parent,level,kind='estimate'){
  const ru=language==='ru',x=t();
- const phrase=kind==='proposal'?(ru?'Уточним, что поменять, и подготовим новую оценку. Куда её отправить?':'Precizēsim, kas jāmaina, un sagatavosim jaunu izmaksu aprēķinu. Uz kurieni to nosūtīt?'):kind==='bot'?(ru?'Уточним, что должен уметь бот, и оценим работу. Куда отправить оценку?':'Precizēsim, kas botam jāprot, un aprēķināsim cenu. Uz kurieni nosūtīt aprēķinu?'):(ru?'Хорошо, с вашего согласия уточним задачу и оценим работу. Куда отправить оценку? (Валдис: уточни только недостающий адрес сайта и нужное изменение.)':'Labi, ar jūsu piekrišanu precizēsim uzdevumu un aprēķināsim cenu. Uz kurieni nosūtīt aprēķinu? (Valdi: precizē tikai trūkstošo vietnes adresi un vajadzīgās izmaiņas.)');
+ const phrase=kind==='startOffer'?(ru?'Подготовим предложение по сайту. Как вам удобнее его получить?':'Sagatavosim piedāvājumu mājaslapai. Kā jums ērtāk to saņemt?'):kind==='proposalPayment'?(ru?'Уточним с командой удобный порядок оплаты и пришлём обновлённое предложение. Куда отправить?':'Precizēsim komandā ērtāku maksājumu kārtību un nosūtīsim atjaunotu piedāvājumu. Uz kurieni nosūtīt?'):kind==='proposal'?(ru?'Уточним, что поменять, и подготовим новую оценку. Куда её отправить?':'Precizēsim, kas jāmaina, un sagatavosim jaunu izmaksu aprēķinu. Uz kurieni to nosūtīt?'):kind==='bot'?(ru?'Уточним, что должен уметь бот, и оценим работу. Куда отправить оценку?':'Precizēsim, kas botam jāprot, un aprēķināsim cenu. Uz kurieni nosūtīt aprēķinu?'):(ru?'Хорошо, с вашего согласия уточним задачу и оценим работу. Куда отправить оценку? (Валдис: уточни только недостающий адрес сайта и нужное изменение.)':'Labi, ar jūsu piekrišanu precizēsim uzdevumu un aprēķināsim cenu. Uz kurieni nosūtīt aprēķinu? (Valdi: precizē tikai trūkstošo vietnes adresi un vajadzīgās izmaiņas.)');
  parent.append(step(String(level+1).padStart(2,'0'),phrase,[...x.delivery.map((v,i)=>[v,'delivery'+i]),[x.decline,'estimateStop']],level));
  if(!path[level])return;
  const b=branch(parent);
- if(path[level].startsWith('delivery'))contactNext(b,level+1,estimateContactEnd(Number(path[level].slice(8))));
+ if(path[level].startsWith('delivery')){
+  const i=Number(path[level].slice(8)),address=(kind==='startOffer'||kind==='proposal'||kind==='proposalPayment')?(ru?['На какую рабочую почту отправить предложение?','На какой рабочий номер WhatsApp отправить предложение?','На какой рабочий номер отправить SMS с предложением?']:['Uz kuru darba e-pastu nosūtīt piedāvājumu?','Uz kuru darba WhatsApp numuru nosūtīt piedāvājumu?','Uz kuru darba numuru nosūtīt SMS ar piedāvājumu?'])[i]:estimateContactEnd(i);
+  contactNext(b,level+1,address+(ru?' (Валдис: если контакт уже согласован, не переспрашивай.)':' (Valdi: ja kontakts jau saskaņots, nepārjautā.)'));
+ }
  else b.append(step(x.finish,x.declineText,[],level+1));
 }
 function appendEstimateOffer(parent,level,kind='estimate'){
@@ -523,18 +545,41 @@ function appendEstimateOffer(parent,level,kind='estimate'){
  if(!path[level])return;
  const b=branch(parent);
  if(path[level]==='estimateYes')appendEstimateDelivery(b,level+1,kind);
- else if(path[level]==='estimateLater')followUpChoice(b,level+1,ru?'Хотите вернуться к этому позже? Когда удобно?':'Vai vēlaties atgriezties pie tā vēlāk? Kad būtu ērti?');
+ else if(path[level]==='estimateLater')followUpChoice(b,level+1,ru?'Хотите вернуться к этому позже?':'Vai vēlaties atgriezties pie tā vēlāk?');
+ else b.append(step(x.finish,x.declineText,[],level+1));
+}
+function appendImprovementResponse(parent,level,kind){
+ const ru=language==='ru',x=t();
+ const phrase=kind==='budget'?(ru?'Можно начать с одной задачи, не переделывая всё. Если есть ориентир по бюджету, учтём его при оценке.':'Var sākt ar vienu uzdevumu, nepārveidojot visu. Ja ir aptuvens budžets, ņemsim to vērā aprēķinā.'):kind==='developer'?(ru?'Мы не собираемся заменять вашего разработчика. Если есть отдельная задача, с которой нужна помощь, можем оценить только её.':'Neplānojam aizstāt jūsu izstrādātāju. Ja ir atsevišķs uzdevums, kur vajag palīdzību, varam novērtēt tikai to.'):(ru?'Цена доработки зависит от сайта и самой задачи. Сначала уточним объём, потом согласуем цену.':'Uzlabojumu cena atkarīga no vietnes un uzdevuma. Vispirms precizēsim apjomu, tad saskaņosim cenu.');
+ parent.append(step(String(level+1).padStart(2,'0'),phrase,ru?[[kind==='developer'?'Да, есть задача':'Подготовьте оценку','improveEstimate'],['Сейчас не время','improveLater'],[kind==='developer'?'Нет, всё закрыто':'Нет, спасибо','improveStop']]:[[kind==='developer'?'Jā, ir uzdevums':'Sagatavojiet aprēķinu','improveEstimate'],['Šobrīd nav īstais laiks','improveLater'],[kind==='developer'?'Nē, viss ir atrisināts':'Nē, paldies','improveStop']],level));
+ if(!path[level])return;
+ const b=branch(parent);
+ if(path[level]==='improveEstimate')appendEstimateDelivery(b,level+1);
+ else if(path[level]==='improveLater')followUpChoice(b,level+1);
+ else b.append(step(x.finish,x.declineText,[],level+1));
+}
+function appendImprovementOffer(parent,level,phrase){
+ const ru=language==='ru',x=t();
+ parent.append(step(String(level+1).padStart(2,'0'),phrase,ru?[['Да, обсудим оценку','improveYes'],['Сколько стоит?','improvePrice'],['Беспокоит бюджет','improveBudget'],['Есть свой разработчик','improveDeveloper'],['Сейчас не время','improveLater'],[x.decline,'improveStop']]:[['Jā, apspriedīsim izmaksas','improveYes'],['Cik maksā?','improvePrice'],['Bažas par budžetu','improveBudget'],['Ir savs izstrādātājs','improveDeveloper'],['Šobrīd nav īstais laiks','improveLater'],[x.decline,'improveStop']],level));
+ if(!path[level])return;
+ const b=branch(parent),v=path[level];
+ if(v==='improveYes')appendEstimateDelivery(b,level+1);
+ else if(v==='improvePrice')appendImprovementResponse(b,level+1,'price');
+ else if(v==='improveBudget')appendImprovementResponse(b,level+1,'budget');
+ else if(v==='improveDeveloper')appendImprovementResponse(b,level+1,'developer');
+ else if(v==='improveLater')followUpChoice(b,level+1);
  else b.append(step(x.finish,x.declineText,[],level+1));
 }
 function appendBotDiscussion(parent,level,mode='interest'){
  const ru=language==='ru',x=t();
  const phrase=mode==='price'?(ru?'Цена бота зависит от задач и интеграций. Сначала оценим работу и согласуем цену.':'Bota cena atkarīga no uzdevumiem un integrācijām. Vispirms novērtēsim darbu un saskaņosim cenu.'):(ru?'Могу прислать пример бота. Если уже знаете, что он должен делать, можем оценить работу.':'Varu nosūtīt bota piemēru. Ja jau zināt, kas tam jādara, varam novērtēt darbu.');
- parent.append(step(String(level+1).padStart(2,'0'),phrase,ru?[['Да, обсудим оценку','botEstimate'],['Пришлите пример','botExample'],[x.decline,'botStop']]:[['Jā, apspriedīsim izmaksu aprēķinu','botEstimate'],['Atsūtiet piemēru','botExample'],[x.decline,'botStop']],level));
+ parent.append(step(String(level+1).padStart(2,'0'),phrase,ru?[['Да, обсудим оценку','botEstimate'],['Пришлите пример','botExample'],['Сейчас не время','botLater'],[x.decline,'botStop']]:[['Jā, apspriedīsim izmaksu aprēķinu','botEstimate'],['Atsūtiet piemēru','botExample'],['Šobrīd nav īstais laiks','botLater'],[x.decline,'botStop']],level));
  if(!path[level])return;
  const b=branch(parent);
  if(path[level]==='botEstimate'){appendEstimateDelivery(b,level+1,'bot');return;}
+ if(path[level]==='botLater'){followUpChoice(b,level+1,ru?'Хотите вернуться к этому позже?':'Vai vēlaties atgriezties pie tā vēlāk?');return;}
  if(path[level]==='botExample'){
-  b.append(step(String(level+2).padStart(2,'0'),x.selfContactText,[...x.delivery.map((v,i)=>[v,'delivery'+i]),[x.decline,'botStop']],level+1));
+  b.append(step(String(level+2).padStart(2,'0'),ru?'Куда удобнее отправить пример бота?':'Kur ērtāk nosūtīt bota piemēru?',[...x.delivery.map((v,i)=>[v,'delivery'+i]),[x.decline,'botStop']],level+1));
   if(path[level+1]){const n=branch(b);if(path[level+1].startsWith('delivery'))contactNext(n,level+2,x.deliveryEnd[Number(path[level+1].slice(8))]);else n.append(step(x.finish,x.declineText,[],level+2));}
   return;
  }
@@ -555,16 +600,17 @@ function appendProposalFollowUp(parent,level){
   if(path[level+1]){const n=branch(b);if(path[level+1]==='proposalOk')ready(n,level+2);else if(path[level+1]==='proposalUnread')followUpChoice(n,level+2,ru?'Хотите договориться, когда продолжить?':'Vai vēlaties vienoties, kad turpināt?');else n.append(step(x.finish,x.declineText,[],level+2));}return;
  }
  if(v==='proposalPrice'){
-  b.append(step('02',ru?'Вас смущает сумма или сам формат предложения?':'Jūs mulsina summa vai pats piedāvājuma formāts?',ru?[['Сумма','proposalTotal'],['Формат','proposalFormat'],[x.decline,'proposalStop']]:[['Summa','proposalTotal'],['Formāts','proposalFormat'],[x.decline,'proposalStop']],level+1));
+  b.append(step('02',ru?'Вас смущает общая сумма или формат оплаты?':'Jūs mulsina kopējā summa vai maksājuma veids?',ru?[['Сумма','proposalTotal'],['Формат оплаты','proposalFormat'],[x.decline,'proposalStop']]:[['Summa','proposalTotal'],['Maksājuma veids','proposalFormat'],[x.decline,'proposalStop']],level+1));
   if(path[level+1]){const n=branch(b);if(path[level+1]==='proposalStop')n.append(step(x.finish,x.declineText,[],level+2));else{
-   n.append(step('03',ru?'Понимаю. Можем уточнить объём работ и подобрать условия.':'Saprotu. Varam precizēt darbu apjomu un piemeklēt nosacījumus.',ru?[['Уточним условия','proposalRevise'],['Условия подходят','proposalOk'],['Нужно время','proposalUnread'],[x.decline,'proposalStop']]:[['Precizēsim nosacījumus','proposalRevise'],['Nosacījumi der','proposalOk'],['Vajag laiku','proposalUnread'],[x.decline,'proposalStop']],level+2));
-   if(path[level+2]){const z=branch(n);if(path[level+2]==='proposalRevise')appendEstimateDelivery(z,level+3,'proposal');else if(path[level+2]==='proposalOk')ready(z,level+3);else if(path[level+2]==='proposalUnread')followUpChoice(z,level+3,ru?'Хотите договориться, когда продолжить?':'Vai vēlaties vienoties, kad turpināt?');else z.append(step(x.finish,x.declineText,[],level+3));}
+   const payment=path[level+1]==='proposalFormat';
+    n.append(step('03',payment?(ru?'Понимаю. Можем обсудить другой порядок оплаты и подтвердить его с командой.':'Saprotu. Varam apspriest citu maksājumu kārtību un apstiprināt to komandā.'):(ru?'Понимаю. Посмотрим, можно ли убрать необязательные работы и пересчитать стоимость.':'Saprotu. Apskatīsim, vai var izņemt nevajadzīgos darbus un pārrēķināt cenu.'),ru?[[payment?'Уточним оплату':'Пересчитайте объём','proposalRevise'],['Условия подходят','proposalOk'],['Нужно время','proposalUnread'],[x.decline,'proposalStop']]:[[payment?'Precizēsim apmaksu':'Pārrēķiniet apjomu','proposalRevise'],['Nosacījumi der','proposalOk'],['Vajag laiku','proposalUnread'],[x.decline,'proposalStop']],level+2));
+   if(path[level+2]){const z=branch(n);if(path[level+2]==='proposalRevise')appendEstimateDelivery(z,level+3,payment?'proposalPayment':'proposal');else if(path[level+2]==='proposalOk')ready(z,level+3);else if(path[level+2]==='proposalUnread')followUpChoice(z,level+3,ru?'Хотите договориться, когда продолжить?':'Vai vēlaties vienoties, kad turpināt?');else z.append(step(x.finish,x.declineText,[],level+3));}
   }}return;
  }
  b.append(step(x.finish,x.declineText,[],level+1));
 }
 function startPriceKnown(at){
- return path.slice(0,at).some((key,i)=>((i===1||i===2)&&key==='price')||key==='fullTerms');
+ return startPriceShown||path.slice(0,at).some((key,i)=>((i===1||i===2)&&key==='price')||key==='fullTerms');
 }
 function appendStartPriceObjection(parent,level){
  const ru=language==='ru',x=t();
@@ -573,7 +619,7 @@ function appendStartPriceObjection(parent,level){
  const b=branch(parent),v=path[level];
  if(!['totalCost','monthlyCost'].includes(v)){b.append(step(x.finish,x.declineText,[],level+1));return;}
  b.append(step(String(level+2).padStart(2,'0'),v==='monthlyCost'?(ru?'В первый год — 12 платежей по 50 € с НДС. После года можно отказаться от поддержки, письменно предупредив за 30 дней. Если удобнее одним платежом, уточню у команды.':'Pirmajā gadā — 12 maksājumi pa 50 € ar PVN. Pēc gada var atteikties no atbalsta, rakstiski brīdinot 30 dienas iepriekš. Ja ērtāk maksāt uzreiz, precizēšu komandā.'):(ru?'За первый год — 600 € с НДС за сайт и поддержку. Если бюджет не подходит, не будем торопиться.':'Pirmajā gadā — 600 € ar PVN par mājaslapu un atbalstu. Ja budžets neder, nesteigsimies.'),ru?[['Условия подходят','priceOk'],['Нужно время','priceLater'],[x.decline,'priceStop']]:[['Nosacījumi der','priceOk'],['Vajag laiku','priceLater'],[x.decline,'priceStop']],level+1));
- if(path[level+1]){const n=branch(b);if(path[level+1]==='priceOk')appendStartClosing(n,level+2);else if(path[level+1]==='priceLater')followUpChoice(n,level+2,ru?'Хотите договориться, когда вернуться к разговору?':'Vai vēlaties vienoties, kad atgriezties pie sarunas?');else n.append(step(x.finish,x.declineText,[],level+2));}
+ if(path[level+1]){const n=branch(b);if(path[level+1]==='priceOk')appendScopeNext(n,level+2);else if(path[level+1]==='priceLater')followUpChoice(n,level+2,ru?'Хотите договориться, когда вернуться к разговору?':'Vai vēlaties vienoties, kad atgriezties pie sarunas?');else n.append(step(x.finish,x.declineText,[],level+2));}
 }
 function appendProjectDiscussion(parent,level,mode='process'){
  const ru=language==='ru',x=t();
@@ -582,7 +628,7 @@ function appendProjectDiscussion(parent,level,mode='process'){
  const choices=ru?[['Да, расскажите условия','terms'],['Можно сначала о цене?','fullTerms'],['Есть вопросы','questions'],['Пока не готов','notReady'],['Нет, спасибо','projectDecline']]:[['Jā, pastāstiet nosacījumus','terms'],['Vispirms par cenu','fullTerms'],['Ir jautājumi','questions'],['Pagaidām neesmu gatavs','notReady'],['Nē, paldies','projectDecline']];
  const move=(parent,at,kind)=>{
   if(kind==='projectDecline'){parent.append(step(x.finish,x.declineText,[],at));return;}
-  if(kind==='start'){appendStartClosing(parent,at);return;}
+  if(kind==='start'){appendScopeNext(parent,at);return;}
   if(kind==='schedule'){followUpSchedule(parent,at);return;}
   if(kind==='noQuestions'){followUpChoice(parent,at,ru?'Понимаю. Хотите продолжить разговор позже?':'Saprotu. Vai vēlaties turpināt sarunu vēlāk?');return;}
   if(kind==='expensive'){appendStartPriceObjection(parent,at);return;}
@@ -599,8 +645,7 @@ function appendProjectDiscussion(parent,level,mode='process'){
    if(path[at])move(branch(parent),at+1,path[at]);return;
   }
   if(kind==='emailOffer'){
-   parent.append(step(String(at).padStart(2,'0'),ru?'Если предложение вам подойдёт, обсудим следующие шаги?':'Ja piedāvājums derēs, apspriedīsim nākamos soļus?',ru?[['Да, обсудим','emailDiscuss'],['Пока только письмо','emailOnly'],['Нет, спасибо','projectDecline']]:[['Jā, apspriedīsim','emailDiscuss'],['Pagaidām tikai e-pastā','emailOnly'],['Nē, paldies','projectDecline']],at));
-   if(path[at]){const n=branch(parent);if(['emailOnly','emailDiscuss'].includes(path[at]))contactNext(n,at+1,ru?'На какую рабочую почту отправить предложение?':'Uz kuru darba e-pastu nosūtīt piedāvājumu?',path[at]==='emailDiscuss');else n.append(step(x.finish,x.declineText,[],at+1));}return;
+    contactNext(parent,at,ru?'На какую рабочую почту отправить предложение? (Валдис: если адрес уже согласован, не переспрашивай.)':'Uz kuru darba e-pastu nosūtīt piedāvājumu? (Valdi: ja adrese jau saskaņota, nepārjautā.)');return;
   }
   if(kind==='examples'){appendSiteExamplesDelivery(parent,at);return;}
   if(kind==='terms'){
@@ -638,13 +683,15 @@ function appendProjectDiscussion(parent,level,mode='process'){
 }
 function appendSiteExamplesDelivery(parent,level){
  const ru=language==='ru',x=t();
- const options=ru?[['Посмотреть сейчас','exampleNow'],['На почту','exampleEmail'],['СМС','exampleSms'],['Обсудить без примеров','exampleDiscuss']]:[['Apskatīt tagad','exampleNow'],['Uz e-pastu','exampleEmail'],['SMS','exampleSms'],['Apspriest bez piemēriem','exampleDiscuss']];
+ const options=ru?[['Посмотреть сейчас','exampleNow'],['На почту','exampleEmail'],['СМС','exampleSms'],['Обсудить без примеров','exampleDiscuss'],['Позже','exampleLater'],[x.decline,'exampleDecline']]:[['Apskatīt tagad','exampleNow'],['Uz e-pastu','exampleEmail'],['SMS','exampleSms'],['Apspriest bez piemēriem','exampleDiscuss'],['Vēlāk','exampleLater'],[x.decline,'exampleDecline']];
  parent.append(step(String(level+1).padStart(2,'0'),ru?
   'Наши работы можно посмотреть на lomenti.lv. Если сейчас неудобно, пришлю ссылку на почту или SMS. Или обсудим ваш сайт сразу. Как вам удобнее? (Валдис: WhatsApp пока не предлагай, отправляй только с согласия.)':
   'Mūsu darbus var apskatīt lomenti.lv. Ja tagad neērti, nosūtīšu saiti e-pastā vai SMS. Vai varam uzreiz runāt par jūsu lapu. Kā jums ērtāk? (Valdi: WhatsApp pagaidām nepiedāvā, sūti tikai ar piekrišanu.)',options,level));
  const choice=path[level];if(!choice)return;
  const b=branch(parent);
  if(choice==='exampleDiscuss'){appendProjectDiscussion(b,level+1,'pitch');return;}
+ if(choice==='exampleLater'){followUpChoice(b,level+1);return;}
+ if(choice==='exampleDecline'){b.append(step(x.finish,x.declineText,[],level+1));return;}
  if(choice==='exampleNow'){
   b.append(step(String(level+2).padStart(2,'0'),ru?
    'Откройте lomenti.lv, там наши работы. Я подожду, не торопитесь. (Валдис: не говори, пока клиент смотрит.)':
@@ -655,22 +702,24 @@ function appendSiteExamplesDelivery(parent,level){
   b.append(step(String(level+2).padStart(2,'0'),choice==='exampleEmail'?
    (ru?'На какую почту отправить ссылку на lomenti.lv? (Валдис: только с согласия.)':'Uz kuru e-pastu nosūtīt saiti uz lomenti.lv? (Valdi: tikai ar piekrišanu.)'):
    (ru?'На какой номер отправить SMS со ссылкой? (Валдис: только с согласия.)':'Uz kuru numuru nosūtīt SMS ar saiti? (Valdi: tikai ar piekrišanu.)'),
-   ru?[['Продолжим разговор','exampleProceed'],['Сейчас не могу говорить','callLater'],['Не интересует предложение','exampleDecline']]:
-   [['Turpinām sarunu','exampleProceed'],['Tagad nevaru runāt','callLater'],['Piedāvājums neinteresē','exampleDecline']],level+1));
+   ru?[['Продолжим разговор','exampleProceed'],['Сейчас не могу говорить','callLater'],['Только ссылка, свяжусь сам','exampleOnly'],['Не хочет получать','exampleDecline']]:
+   [['Turpinām sarunu','exampleProceed'],['Tagad nevaru runāt','callLater'],['Tikai saite, sazināšos pats','exampleOnly'],['Nevēlas saņemt','exampleDecline']],level+1));
  }
  const answer=path[level+1];if(!answer)return;
  const c=branch(b);
  if(answer==='exampleDecline'){c.append(step(x.finish,x.declineText,[],level+2));return;}
+ if(answer==='exampleOnly'){c.append(step(x.finish,ru?'Хорошо, пришлю только ссылку. Спасибо! (Валдис: не связывайся без отдельной договорённости.)':'Labi, nosūtīšu tikai saiti. Paldies! (Valdi: nesazinies bez atsevišķas vienošanās.)',[],level+2));return;}
  if(answer==='callLater'){followUpChoice(c,level+2,ru?'Понимаю. Хотите продолжить разговор позже?':'Saprotu. Vai vēlaties turpināt sarunu vēlāk?');return;}
  if(answer==='exampleViewed'){
   c.append(step(String(level+3).padStart(2,'0'),ru?
     'Вам такой формат подходит? (Валдис: дождись ответа, прежде чем обсуждать разработку.)':
     'Vai šāds formāts jums der? (Valdi: sagaidi atbildi, pirms apspried izstrādi.)',
-    ru?[['Да, подходит','exampleProceed'],['Расскажите, как работаете','exampleProcess'],['Нет, спасибо','exampleDecline']]:
-    [['Jā, der','exampleProceed'],['Pastāstiet, kā strādājat','exampleProcess'],['Nē, paldies','exampleDecline']],level+2));
+    ru?[['Да, подходит','exampleProceed'],['Расскажите, как работаете','exampleProcess'],['Нужно подумать','exampleLater'],['Нет, спасибо','exampleDecline']]:
+    [['Jā, der','exampleProceed'],['Pastāstiet, kā strādājat','exampleProcess'],['Jāpadomā','exampleLater'],['Nē, paldies','exampleDecline']],level+2));
   if(!path[level+2])return;
   const d=branch(c);
    if(path[level+2]==='exampleDecline'){d.append(step(x.finish,x.declineText,[],level+3));return;}
+    if(path[level+2]==='exampleLater'){followUpChoice(d,level+3);return;}
    appendProjectDiscussion(d,level+3,path[level+2]==='exampleProcess'?'process':'afterExamples');return;
  }
  // Skipping example viewing is not a refusal of the website project.
@@ -680,7 +729,7 @@ function appendSiteExamplesDelivery(parent,level){
 // Универсальные возражения и завершения звонка — RU/LV.
 const objectionData={"ru":[["Почему именно 50 €?","За 50 € в месяц — сайт до 5 информационных страниц и две небольшие правки контента в месяц. Первый год — 600 € с НДС. Домен, хостинг и доп. функции отдельно."],["50 € каждый месяц — дорого","Вас смущает сумма или ежемесячная оплата? (Валдис: при вопросе о сумме объясни состав Start, при вопросе об оплате — условия после года. Не обещай другой формат без согласования.)"],["У нас уже есть разработчик","Отлично, не будем его заменять. Если нужна помощь с одной задачей, например формой или мобильной версией, можем оценить отдельно."],["Нет времени заниматься сайтом","Понимаю. Техническую часть возьмём на себя, от вас — материалы и согласование. Если сейчас не время, не буду отвлекать."],["Нам хватает Instagram или Facebook","Соцсети можно оставить как есть. Сайт — просто одна ссылка с услугами, ценами и контактами. Если это не нужно, всё в порядке."],["Сайт раньше не приносил клиентов","Понимаю. Один дизайн не гарантирует клиентов. Сначала проверим, как люди пользовались сайтом и удобно ли было связаться. Без проверки ничего не обещаем."],["Нужен магазин, каталог или запись","Да, можем обсудить магазин, каталог или онлайн-запись. Это отдельные проекты, не Start за 50 €. Сначала оценим задачу, согласуем объём и цену."],["Я не принимаю решения","Понимаю. Личные контакты коллег не нужны. Если вы не против, пришлю короткое предложение на общий рабочий e-mail."],["Пришлите коммерческое предложение","Конечно! Если вам подойдёт, обсудим следующие шаги? С вашего разрешения отправим на рабочую почту. Без договорённости повторно не пишем."],["Сейчас нет бюджета","Понимаю, тогда не будем торопиться. Если позже появится задача, подберём подходящий объём."],["Чем вы лучше других?","У нас понятные условия, можно начать с небольшой задачи, есть поддержка после запуска. Лучше судить по примерам, а не обещаниям."],["Откуда у вас наш номер?","Источник должен быть в проверенной карточке компании. Назову только подтверждённый источник, а если его нет под рукой — уточню. Если не хотите звонков, отмечу отказ."],["Пришлите информацию, я подумаю","Конечно, с вашего согласия пришлю короткое письмо на рабочую почту. Посмотрите, когда удобно. Без навязчивых напоминаний."]],"lv":[["Kāpēc tieši 50 €?","Par 50 € mēnesī — informatīva lapa līdz 5 lapām un divi nelieli satura labojumi mēnesī. Pirmais gads — 600 € ar PVN. Domēns, hostings un papildu funkcijas atsevišķi."],["50 € katru mēnesi ir dārgi","Jūs mulsina kopējā cena vai ikmēneša maksājums? (Valdi: pie jautājuma par cenu izskaidro Start saturu, par maksājumu — nosacījumus pēc gada. Nesoli citu formātu bez saskaņošanas.)"],["Mums jau ir izstrādātājs","Lieliski, viņu neaizstāsim. Ja vajag palīdzību ar vienu uzdevumu, piemēram, formu vai mobilo versiju, varam novērtēt atsevišķi."],["Nav laika nodarboties ar mājaslapu","Saprotu. Tehnisko daļu uzņemsimies mēs, no jums vajadzēs materiālus un saskaņošanu. Ja šobrīd nav īstais laiks, netraucēšu."],["Mums pietiek ar Instagram vai Facebook","Sociālos tīklus var atstāt, kā ir. Mājaslapa — viena saite ar pakalpojumiem, cenām un kontaktiem. Ja tas nav vajadzīgs, viss kārtībā."],["Iepriekšējā mājaslapa nepiesaistīja klientus","Saprotu. Dizains vien klientus negarantē. Vispirms pārbaudīsim, kā cilvēki lietoja lapu un vai bija ērti sazināties. Bez pārbaudes neko nesolām."],["Vajadzīgs veikals, katalogs vai pieraksts","Jā, varam apspriest veikalu, katalogu vai tiešsaistes pierakstu. Tie ir atsevišķi projekti, nevis Start par 50 €. Vispirms novērtēsim uzdevumu, saskaņosim apjomu un cenu."],["Es nepieņemu lēmumus","Saprotu. Kolēģu privātie kontakti nav vajadzīgi. Ja neiebilstat, nosūtīšu īsu piedāvājumu uz kopējo darba e-pastu."],["Atsūtiet komercpiedāvājumu","Protams! Ja derēs, apspriedīsim nākamos soļus? Ar jūsu atļauju nosūtīsim uz darba e-pastu. Bez vienošanās atkārtoti nerakstīsim."],["Pašlaik nav budžeta","Saprotu, tad nesteigsimies. Ja vēlāk būs uzdevums, piemeklēsim piemērotu apjomu."],["Ar ko jūs esat labāki par citiem?","Mums ir skaidri nosacījumi, var sākt ar nelielu uzdevumu, un pēc palaišanas ir atbalsts. Labāk vērtēt pēc piemēriem, nevis solījumiem."],["Kur jūs ieguvāt mūsu numuru?","Avotam jābūt pārbaudītajā uzņēmuma kartītē. Nosaukšu tikai apstiprinātu avotu, bet, ja tas nav pie rokas, precizēšu. Ja nevēlaties zvanus, atzīmēšu atteikumu."],["Atsūtiet informāciju, es padomāšu","Protams, ar jūsu piekrišanu nosūtīšu īsu vēstuli uz darba e-pastu. Apskatīsiet, kad ērti. Bez uzbāzīgiem atgādinājumiem."]]};
 const outcomes={ru:[['Заинтересован','Есть конкретная задача; уточнить её и согласовать следующий шаг.'],['Отправить предложение','Уточнить, что отправлять, получить разрешение и согласовать канал.'],['Перезвонить','Уточнить день и время; перезванивать только по согласию.'],['Не актуально','Вежливо завершить без давления.'],['Отказ','Поблагодарить, отметить отказ и больше не связываться.'],['Не дозвонились','Зафиксировать отсутствие разговора; не считать согласием.']],lv:[['Ir interese','Ir konkrēts uzdevums; precizēt to un vienoties par nākamo soli.'],['Nosūtīt piedāvājumu','Precizēt saturu, saņemt atļauju un vienoties par kanālu.'],['Atzvanīt','Vienoties par dienu un laiku; atzvanīt tikai ar piekrišanu.'],['Nav aktuāli','Pieklājīgi beigt sarunu bez spiediena.'],['Atteikums','Pateikties, fiksēt atteikumu un vairs nesazināties.'],['Neizdevās sazvanīt','Fiksēt, ka saruna nenotika; neuzskatīt par piekrišanu.']]};
-let selectedObjection=-1,selectedOutcome=-1;let safetyCollapsed=true;let explicitDecline=false;let universalPriceOpen=false;
+let selectedObjection=-1,selectedOutcome=-1;let safetyCollapsed=true;let explicitDecline=false;
 function isNoThanks(label){return /^(?:нет\s*,?\s*спасибо|nē\s*,?\s*paldies)[.!?]*$/iu.test(String(label).trim())}
 function renderCallHelpers(){
  const ru=language==='ru',locale=language;
@@ -720,24 +769,83 @@ function updateCallProgress(){
  Array.from(bar.children).forEach((item,i)=>{item.className=i===phase?'active':i<phase?'done':'';if(i===phase)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current')});
 }
 
-function chooseOpening(key){openingStage=key==='companyYes'?1:key==='personYes'?2:key==='companyWrong'?3:key==='wrongNumber'?5:key==='companyStaff'?6:4;render();scrollToCurrentStep()}
+function openingIntro(withHint=false){
+ const ru=language==='ru',bot=openingScenario===3;
+ let phrase=bot?(ru?'Спасибо! Я занимаюсь AI-чатботами. Могу обсудить это с вами или лучше с кем-то другим?':'Paldies! Veidoju AI čatbotus. Vai varu to apspriest ar jums vai labāk ar kādu citu?'):(ru?'Спасибо! Я занимаюсь сайтами, хотел бы сделать вам предложение. Могу обсудить это с вами или лучше с кем-то другим?':'Paldies! Nodarbojos ar mājaslapu izstrādi un vēlos izteikt piedāvājumu. Vai varu to apspriest ar jums vai labāk ar kādu citu?');
+ return phrase+(withHint?(ru?' (Валдис: если уже говоришь с ответственным, не переспрашивай.)':' (Valdi: ja runā ar atbildīgo, nepārjautā.)'):'');
+}
+function priceContext(){
+ if(scenario===3||(scenario===1&&path[2]==='fine'&&path[3]==='botYes'))return 'bot';
+ if(scenario===1||scenario===2||(scenario===0&&path[1]==='channels'&&path[2]==='channel2'&&path[3]==='ad1'))return 'estimate';
+ return 'start';
+}
+function priceHint(){
+ const ru=language==='ru',kind=priceContext();
+ if(kind==='bot')return ru?'Цена AI-бота зависит от задач и интеграций. Объём и цену согласуем до работы.':'AI bota cena atkarīga no uzdevumiem un integrācijām. Apjomu un cenu saskaņosim pirms darba.';
+ if(kind==='estimate')return ru?'Доработка оценивается по сайту и задаче. Сначала уточним объём, потом согласуем цену.':'Uzlabojumu cenu vērtējam pēc vietnes un uzdevuma. Vispirms precizēsim apjomu, tad saskaņosim cenu.';
+ return ru?'Start — 50 € в месяц с НДС, 600 € за первые 12 месяцев (480 € разработка, 120 € поддержка). До 5 страниц, две небольшие правки контента в месяц. Домен, хостинг и сложные функции отдельно. После года — 50 € в месяц за поддержку, отказаться можно письменно за 30 дней.':'Start — 50 € mēnesī ar PVN, 600 € pirmajos 12 mēnešos (480 € izstrāde, 120 € atbalsts). Līdz 5 lapām, divi nelieli satura labojumi mēnesī. Domēns, hostings un sarežģītas funkcijas atsevišķi. Pēc gada — 50 € mēnesī par atbalstu, var atteikties, rakstiski brīdinot 30 dienas iepriekš.';
+}
+function switchDuringCall(i){
+ if(scenario===4||openingStage!==2||path[0]!=='yes'||i===scenario||i<0||i>3)return;
+ scenario=i;path=['yes'];switchedScenario=true;startPriceShown=false;activeGuideTool=null;selectedObjection=-1;render();scrollToCurrentStep();
+}
+function switchedOffer(){
+ const ru=language==='ru';
+ return (ru?['Понял. Тогда могу предложить небольшой сайт с услугами, контактами и заявкой. Вам было бы интересно?','Понял, сайт уже есть. Могу помочь с отдельной доработкой без полной переделки. Обсудим?','Понял. Можем улучшить только то, что сейчас мешает. Вам было бы интересно?']:['Sapratu. Tad varu piedāvāt nelielu lapu ar pakalpojumiem, kontaktiem un pieteikumu. Vai interesētu?','Sapratu, mājaslapa jau ir. Varu palīdzēt ar atsevišķu uzlabojumu bez pilnīgas pārveides. Apspriedīsim?','Sapratu. Varam uzlabot tikai to, kas šobrīd traucē. Vai interesētu?'])[scenario];
+}
+function syncGuidePanels(){
+ const panels={safety:document.getElementById('safety'),quick:document.getElementById('quick-tools'),notes:notesBox};
+ Object.entries(panels).forEach(([key,el])=>el.classList.toggle('guide-panel-open',activeGuideTool===key));
+}
+function toggleGuideTool(kind){
+ activeGuideTool=activeGuideTool===kind?null:kind;
+ if(activeGuideTool==='quick')document.getElementById('quick-objections').open=true;
+ if(activeGuideTool==='notes'){notesBox.classList.remove('collapsed');renderNotes();}
+ renderGuideToolbar();
+}
+function renderGuideToolbar(){
+ const ru=language==='ru',bar=document.getElementById('call-toolbar'),float=document.getElementById('guide-floating'),x=t();
+ bar.replaceChildren();float.replaceChildren();float.hidden=true;
+ bar.hidden=scenario===null||!!window.faqOpen;
+ if(bar.hidden){activeGuideTool=null;syncGuidePanels();return;}
+ bar.setAttribute('aria-label',ru?'Инструменты звонка':'Zvana rīki');
+ const add=(name,key)=>{const b=button(name,()=>toggleGuideTool(key),activeGuideTool===key);b.setAttribute('aria-pressed',String(activeGuideTool===key));bar.append(b)};
+ if(!explicitDecline&&scenario!==4&&openingStage===2&&path[0]==='yes'){
+  add(ru?'Цена':'Cena','price');add(ru?'Сменить сценарий':'Mainīt scenāriju','switch');
+ }
+ add(ru?'Ответы':'Atbildes','quick');add(ru?'Поиск и памятка':'Meklēt un atgādne','safety');add(ru?'Заметки':'Piezīmes','notes');
+ if(!explicitDecline)bar.append(button(ru?'Отказ':'Atteikums',()=>{activeGuideTool=null;explicitDecline=true;render();scrollToCurrentStep()}));
+ if(activeGuideTool==='price'||activeGuideTool==='switch'){
+  float.hidden=false;const h=document.createElement('h2');h.textContent=activeGuideTool==='price'?(ru?'Ответ о цене':'Atbilde par cenu'):(ru?'Другой сценарий':'Cits scenārijs');float.append(h);
+  if(activeGuideTool==='price'){
+   const p=document.createElement('p');p.textContent=priceHint();float.append(p);
+   float.append(button(ru?'Вернуться к разговору':'Atgriezties pie sarunas',()=>{if(priceContext()==='start')startPriceShown=true;activeGuideTool=null;renderGuideToolbar()}));
+  }else{
+   const p=document.createElement('p');p.textContent=ru?'Приветствие и согласие на разговор сохранятся.':'Ievads un piekrišana sarunai saglabāsies.';float.append(p);
+   const c=document.createElement('div');c.className='choices';x.scenarios.slice(0,4).forEach(([label],i)=>{if(i!==scenario)c.append(button(label,()=>switchDuringCall(i)))});float.append(c);float.append(button(ru?'Закрыть':'Aizvērt',()=>toggleGuideTool('switch')));
+  }
+ }
+ syncGuidePanels();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activeGuideTool){activeGuideTool=null;renderGuideToolbar()}});
+function chooseOpening(key){activeGuideTool=null;openingStage=key==='companyYes'?1:key==='personYes'?2:key==='companyWrong'?3:key==='wrongNumber'?5:key==='companyStaff'?6:4;render();scrollToCurrentStep()}
 function render(){
- renderSmsNote();renderCallHelpers();document.getElementById('new-call').textContent=language==='ru'?'Новый звонок':'Jauns zvans';
+ renderSmsNote();renderCallHelpers();renderGuideToolbar();document.getElementById('new-call').textContent=language==='ru'?'Новый звонок':'Jauns zvans';
  if(window.faqOpen){renderNotes();document.getElementById('tag').textContent=t().tag;renderFaq();return;}
  renderNotes();const x=t();document.getElementById('tag').textContent=x.tag;{const safety=document.getElementById('safety');safety.replaceChildren();const handle=document.createElement('div');handle.className='safety-drag-handle';handle.textContent=language==='ru'?'⠿ Переместить памятку':'⠿ Pārvietot atgādni';safety.append(handle);const title=document.createElement('div');title.className='safety-title';title.textContent=language==='ru'?'ВАЖНО · ПАМЯТКА ВАЛДИСУ':'SVARĪGI · ATGĀDNE VALDIM';const grid=document.createElement('div');grid.className='safety-grid';const parts=x.disclaimer.replace(/^ВАЖНО: |^SVARĪGI: /,'').split(/\. (?=[А-ЯЁA-ZĀČĒĢĪĶĻŅŠŪŽ])/).filter(Boolean);const priority=document.createElement('div');priority.className='safety-item priority';priority.textContent=language==='ru'?'Если клиент говорит «не хочу обсуждать», не спрашивай подробности. Не пытайся переубеждать. Если клиент отказывается обсуждать или просит прекратить разговор — сразу вежливо заверши без дополнительных вопросов.':'Ja klients nevēlas apspriest detaļas, neuzdod papildu jautājumus par tām. Nemēģini pārliecināt. Ja klients nevēlas apspriest vai lūdz pārtraukt sarunu, uzreiz pieklājīgi beidz zvanu bez papildu jautājumiem.';grid.append(priority);const hurry=document.createElement('div');hurry.className='safety-item priority';hurry.textContent=language==='ru'?'Если клиент спешит, звучит напряжённо или обеспокоенно: извинись и не задерживай. Скажи: «Извините, не буду вас отвлекать. Могу перезвонить в более удобное время?» Перезванивай только с согласия клиента и в согласованное время.':'Ja klients steidzas, izklausās saspringts vai satraukts: atvainojies un neaizkavē. Saki: «Atvainojiet, netraucēšu. Vai drīkstu piezvanīt jums piemērotākā laikā?» Atzvani tikai ar klienta piekrišanu un saskaņotajā laikā.';grid.append(hurry);for(const part of parts){const item=document.createElement('div');item.className='safety-item';item.textContent=part.trim();grid.append(item)}const titleRow=document.createElement('div');titleRow.className='safety-title-row';const collapse=document.createElement('button');collapse.type='button';collapse.className='safety-collapse';collapse.textContent=safetyCollapsed?(language==='ru'?'Развернуть':'Atvērt'):(language==='ru'?'Свернуть':'Sakļaut');collapse.setAttribute('aria-expanded',String(!safetyCollapsed));collapse.onclick=()=>{safetyCollapsed=!safetyCollapsed;render()};titleRow.append(title,collapse);safety.classList.toggle('is-collapsed',safetyCollapsed);safety.append(titleRow,grid);window.mountFAQAssistant?.()}app.replaceChildren();
  if(scenario===null){
   const h=document.createElement('h1');h.textContent=x.title;app.append(h);
   const p=document.createElement('p');p.className='intro';p.textContent=x.intro;app.append(p);
   const g=document.createElement('div');g.className='grid';
-  x.scenarios.forEach(([name,desc],i)=>{const b=document.createElement('button');b.className='tile';b.textContent=name;const sm=document.createElement('small');sm.textContent=desc;const num=document.createElement('span');num.className='tile-number';num.textContent=String(i+1).padStart(2,'0');b.append(num,sm);b.onclick=()=>{scenario=i;path=[];openingStage=0;universalPriceOpen=false;explicitDecline=false;selectedObjection=-1;selectedOutcome=-1;render()};g.append(b)});
-  const faqBtn=document.createElement('button');faqBtn.className='tile faq-tile';faqBtn.textContent=language==='ru'?'📚 Вопросы клиентов · Шпаргалка':'📚 Klientu jautājumi · Špikeris';const faqSub=document.createElement('small');faqSub.textContent=language==='ru'?'151 ответ · цены, договор, услуги, поддержка и другое':'151 atbilde · cenas, līgums, pakalpojumi, atbalsts un citi';faqBtn.append(faqSub);faqBtn.onclick=()=>{window.faqOpen=true;render()};g.append(faqBtn);
+  x.scenarios.forEach(([name,desc],i)=>{const b=document.createElement('button');b.className='tile';b.textContent=name;const sm=document.createElement('small');sm.textContent=desc;const num=document.createElement('span');num.className='tile-number';num.textContent=String(i+1).padStart(2,'0');b.append(num,sm);b.onclick=()=>{scenario=i;openingScenario=i;path=[];openingStage=0;switchedScenario=false;startPriceShown=false;activeGuideTool=null;explicitDecline=false;selectedObjection=-1;selectedOutcome=-1;render()};g.append(b)});
+  const faqBtn=document.createElement('button');faqBtn.className='tile faq-tile';faqBtn.textContent=language==='ru'?'📚 Вопросы клиентов · Шпаргалка':'📚 Klientu jautājumi · Špikeris';const faqSub=document.createElement('small');faqSub.textContent=language==='ru'?'152 ответа · цены, договор, услуги, поддержка и другое':'152 atbildes · cenas, līgums, pakalpojumi, atbalsts un citi';faqBtn.append(faqSub);faqBtn.onclick=()=>{window.faqOpen=true;render()};g.append(faqBtn);
 
   app.append(g);return;
  }
- const back=button(x.home,()=>{scenario=null;path=[];openingStage=0;explicitDecline=false;selectedObjection=-1;selectedOutcome=-1;render()});back.className='back';app.append(back);
+ const back=button(x.home,resetCallToMenu);back.className='back';app.append(back);
  const h=document.createElement('h1');h.textContent=x.scenarios[scenario][0];app.append(h);
  const progress=document.createElement('nav');progress.className='call-progress';progress.setAttribute('aria-label',language==='ru'?'Этап разговора':'Sarunas posms');const stages=language==='ru'?['Приветствие','Потребность','Предложение','Завершение']:['Ievads','Vajadzība','Piedāvājums','Noslēgums'];const stage=0;stages.forEach((name,i)=>{const item=document.createElement('span');item.textContent=name;item.className=i===stage?'active':i<stage?'done':'';if(i===stage)item.setAttribute('aria-current','step');progress.append(item)});app.append(progress);
- if(explicitDecline){app.append(step(x.finish,language==='ru'?'Понимаю, не буду отвлекать. Хорошего дня!':'Saprotu, netraucēšu. Lai jauka diena!',[],0));app.append(button(language==='ru'?'↩ Отменить последнее нажатие':'↩ Atcelt pēdējo izvēli',()=>{explicitDecline=false;render();scrollToCurrentStep()}));updateCallProgress();return}
+ if(explicitDecline){app.append(step(x.finish,language==='ru'?'Понимаю, не буду отвлекать. Хорошего дня! (Валдис: зафиксируй отказ и больше не связывайся.)':'Saprotu, netraucēšu. Lai jauka diena! (Valdi: fiksē atteikumu un vairs nesazinies.)',[],0));app.append(button(language==='ru'?'↩ Отменить последнее нажатие':'↩ Atcelt pēdējo izvēli',()=>{explicitDecline=false;render();scrollToCurrentStep()}));updateCallProgress();return}
  if(scenario===4){appendProposalFollowUp(app,0);updateCallProgress();return;}
  // Keep the answered opening questions in view instead of replacing them.
  if(openingStage!==0){
@@ -746,7 +854,7 @@ function render(){
    const card=step('01',phrase,[],0);
    const chosen=document.createElement('div');chosen.className='choices';
    const selected=document.createElement('span');selected.className='choice active';selected.textContent=answer;
-   const edit=button(ru?'↩ Изменить ответ':'↩ Mainīt atbildi',()=>{openingStage=previousStage;path=[];universalPriceOpen=false;render();scrollToCurrentStep()});
+   const edit=button(ru?'↩ Изменить ответ':'↩ Mainīt atbildi',()=>{openingStage=previousStage;path=[];switchedScenario=false;startPriceShown=false;activeGuideTool=null;openingScenario=scenario;render();scrollToCurrentStep()});
    chosen.append(selected,edit);card.append(chosen);app.append(card);
   };
   if([1,2,4].includes(openingStage)){
@@ -755,7 +863,7 @@ function render(){
    history(ru?'Добрый день! Меня зовут Валдис. Я правильно попал в [название компании]?':'Labdien! Mani sauc Valdis. Vai esmu sazvanījis [uzņēmuma nosaukums]?',ru?'Нет, ошиблись':'Nē, kļūdījāties',0);
   }
   if([2,4].includes(openingStage)){
-   history(ru?'Спасибо! Я занимаюсь сайтами, хотел бы сделать вам предложение. Могу обсудить это с вами или лучше с кем-то другим?':'Paldies! Nodarbojos ar mājaslapu izstrādi un vēlos izteikt piedāvājumu. Vai varu to apspriest ar jums vai labāk ar kādu citu?',openingStage===2?(ru?'Да, со мной':'Jā, ar mani'):(ru?'Лучше с другим человеком':'Labāk ar citu cilvēku'),1);
+   history(openingIntro(),openingStage===2?(ru?'Да, со мной':'Jā, ar mani'):(ru?'Лучше с другим человеком':'Labāk ar citu cilvēku'),1);
   }
   if([5,6].includes(openingStage)){
    history(ru?'Я ошибся номером или просто попал не к тому сотруднику?':'Vai kļūdījos ar numuru, vai sazvanīju citu darbinieku?',openingStage===5?(ru?'Это другой номер':'Tas ir cits numurs'):(ru?'Это наша компания':'Tas ir mūsu uzņēmums'),3);
@@ -764,20 +872,10 @@ function render(){
  if(openingStage!==2){
  const ru=language==='ru';
  if(openingStage===0)app.append(step('01',ru?'Добрый день! Меня зовут Валдис. Я правильно попал в [название компании]?':'Labdien! Mani sauc Valdis. Vai esmu sazvanījis [uzņēmuma nosaukums]?',[[ru?'Да, верно':'Jā, pareizi','companyYes'],[ru?'Нет, ошиблись':'Nē, kļūdījāties','companyWrong']],0));
- else if(openingStage===1)app.append(step('01',ru?'Спасибо! Я занимаюсь сайтами, хотел бы сделать вам предложение. Могу обсудить это с вами или лучше с кем-то другим? (Валдис: если уже говоришь с ответственным, не переспрашивай.)':'Paldies! Nodarbojos ar mājaslapu izstrādi un vēlos izteikt piedāvājumu. Vai varu to apspriest ar jums vai labāk ar kādu citu? (Valdi: ja runā ar atbildīgo, nepārjautā.)',[[ru?'Да, со мной':'Jā, ar mani','personYes'],[ru?'Лучше с другим человеком':'Labāk ar citu cilvēku','personOther']],0));
+ else if(openingStage===1)app.append(step('01',openingIntro(true),[[ru?'Да, со мной':'Jā, ar mani','personYes'],[ru?'Лучше с другим человеком':'Labāk ar citu cilvēku','personOther']],0));
  else if(openingStage===3)app.append(step('01',ru?'Я ошибся номером или просто попал не к тому сотруднику?':'Vai kļūdījos ar numuru, vai sazvanīju citu darbinieku?',[[ru?'Это другой номер':'Tas ir cits numurs','wrongNumber'],[ru?'Это наша компания':'Tas ir mūsu uzņēmums','companyStaff']],0));
  else app.append(step(x.finish,openingStage===5?(ru?'Извините, пожалуйста, что побеспокоил. Хорошего дня!':'Atvainojiet, ka traucēju. Lai jauka diena!'):openingStage===6?(ru?'Понял, спасибо! Если удобно, передайте тому, кто занимается сайтом, что я могу помочь с разработкой. Он может перезвонить на этот номер, если он отображается, или найти нас на lomenti.lv. Хорошего дня!':'Sapratu, paldies! Ja ērti, nododiet atbildīgajam par mājaslapu, ka varu palīdzēt ar izstrādi. Viņš var atzvanīt uz šo numuru, ja tas redzams, vai atrast mūs lomenti.lv. Lai jauka diena!'):(ru?'Понял, спасибо! Если удобно, передайте наши контакты ответственному: lomenti.lv. Хорошего дня!':'Sapratu, paldies! Ja ērti, nododiet atbildīgajam mūsu kontaktus: lomenti.lv. Lai jauka diena!'),[],0));
  updateCallProgress();return;
- }
- if(path[0]==='yes'){
-  const priceBar=document.createElement('div');priceBar.className='choices';
-  priceBar.append(button(language==='ru'?'💶 Клиент спросил о цене':'💶 Klients jautā par cenu',()=>{universalPriceOpen=!universalPriceOpen;render()},universalPriceOpen));
-  app.append(priceBar);
-  if(universalPriceOpen){
-   const box=branch(app);
-   box.append(step(language==='ru'?'Ответ в любой момент · цена':'Atbilde jebkurā brīdī · cena',(scenario===3||(scenario===1&&path[2]==='fine'&&path[3]==='botYes'))?(language==='ru'?'Цена AI-бота зависит от задач, информации и интеграций. Объём и цену согласуем до работы. (Валдис: продолжи с того же места.)':'AI bota cena atkarīga no uzdevumiem, informācijas un integrācijām. Apjomu un cenu saskaņosim pirms darba. (Valdi: turpini no tās pašas vietas.)'):((scenario===1||scenario===2||(scenario===0&&path[1]==='channels'&&path[2]==='channel2'&&path[3]==='ad1'))?(language==='ru'?'Цена доработки зависит от сайта и задачи. Сначала оценим объём и согласуем цену. Start за 50 € в месяц с НДС — только для нового информационного сайта до 5 страниц.':'Uzlabojumu cena atkarīga no vietnes un uzdevuma. Vispirms novērtēsim apjomu un saskaņosim cenu. Start par 50 € mēnesī ar PVN — tikai jaunai informatīvai lapai līdz 5 lapām.'):x.pricing)+' '+(language==='ru'?'(Валдис: после ответа продолжи с того же места. Если человеку не подходит цена, не дави.)':'(Valdi: pēc atbildes turpini no tās pašas vietas. Ja cena neder, neuzstāj.)'),[],0));
-   box.append(button(language==='ru'?'Вернуться к разговору':'Atgriezties pie sarunas',()=>{universalPriceOpen=false;render()}));
-  }
  }
  app.append(step('01',x.hello,[[x.yes,'yes'],[x.no,'no']],0));
  if(path[0]){
@@ -796,27 +894,29 @@ function render(){
   else{
    if(scenario===3){
     const ru=language==='ru';
-    b.append(step('02',ru?'Я создаю AI-чатботов. Они могут отвечать на частые вопросы по вашей информации и принимать заявки, без переделки сайта. Было бы интересно? (Валдис: приведи один пример по компании и сделай паузу.)':'Veidoju AI čatbotus. Tie var atbildēt uz biežiem jautājumiem pēc jūsu informācijas un palīdzēt pieņemt pieteikumus, nepārveidojot mājaslapu. Vai interesētu? (Valdi: min vienu piemēru par uzņēmumu un ieturi pauzi.)',[[x.interested,'interested'],[x.price,'price'],[x.decline,'decline']],1));
-    if(path[1]){const c=branch(b);if(path[1]==='decline')c.append(step(x.finish,x.declineText,[],2));else appendBotDiscussion(c,2,path[1]==='price'?'price':'interest');}
+    b.append(step('02',switchedScenario?switchedOffer():ru?'Я создаю AI-чатботов. Они могут отвечать на частые вопросы по вашей информации и принимать заявки, без переделки сайта. Было бы интересно? (Валдис: приведи один пример по компании и сделай паузу.)':'Veidoju AI čatbotus. Tie var atbildēt uz biežiem jautājumiem pēc jūsu informācijas un palīdzēt pieņemt pieteikumus, nepārveidojot mājaslapu. Vai interesētu? (Valdi: min vienu piemēru par uzņēmumu un ieturi pauzi.)',[[x.interested,'interested'],[x.price,'price'],[x.later,'later'],[x.decline,'decline']],1));
+    if(path[1]){const c=branch(b);if(path[1]==='later')followUpChoice(c,2);else if(path[1]==='decline')c.append(step(x.finish,x.declineText,[],2));else appendBotDiscussion(c,2,path[1]==='price'?'price':'interest');}
     updateCallProgress();return;
    }
    if(scenario===0){
-    b.append(step('02',x.offer0,[[x.interested,'interested'],[x.price,'price'],[language==='ru'?'Клиенты и так приходят':'Klienti jau tāpat nāk','channels'],[x.decline,'decline']],1));
+    b.append(step('02',switchedScenario?switchedOffer():x.offer0,[[x.interested,'interested'],[x.price,'price'],[language==='ru'?'Клиенты и так приходят':'Klienti jau tāpat nāk','channels'],[x.later,'later'],[x.decline,'decline']],1));
    }else if(scenario===1){
-    b.append(step('02',x.offer1,[[x.interested,'interested'],[x.price,'price'],[x.decline,'decline']],1));
+    b.append(step('02',switchedScenario?switchedOffer():x.offer1,[[x.interested,'interested'],[x.price,'price'],[x.later,'later'],[x.decline,'decline']],1));
    }else{
-    b.append(step('02',x['offer'+scenario],[[x.interested,'interested'],[x.price,'price'],[x.decline,'decline']],1));
+    b.append(step('02',switchedScenario?switchedOffer():x['offer'+scenario],[[x.interested,'interested'],[x.price,'price'],[x.later,'later'],[x.decline,'decline']],1));
    }
    if(path[1]){
     const c=branch(b);
+    if(path[1]==='later'){followUpChoice(c,2);updateCallProgress();return;}
     if(scenario===0 && path[1]==='interested'){
      const ru=language==='ru';
-      c.append(step('03',ru?'Могу показать, как это могло бы выглядеть у вас. (Валдис: выбери подходящие примеры, не обещай рост продаж и не повторяй сказанное.)':'Varu parādīt, kā tas varētu izskatīties pie jums. (Valdi: izvēlies atbilstošus piemērus, nesoli pārdošanas pieaugumu un neatkārto teikto.)',[[x.send,'send'],[x.price,'price'],[x.decline,'decline']],2));
+      c.append(step('03',ru?'Могу показать, как это могло бы выглядеть у вас. (Валдис: выбери подходящие примеры, не обещай рост продаж и не повторяй сказанное.)':'Varu parādīt, kā tas varētu izskatīties pie jums. (Valdi: izvēlies atbilstošus piemērus, nesoli pārdošanas pieaugumu un neatkārto teikto.)',[[ru?'Да, покажите':'Jā, parādiet','send'],[x.price,'price'],[x.later,'later'],[x.decline,'decline']],2));
      if(path[2]){
       const d=branch(c);
       if(path[2]==='price'){
         appendProjectDiscussion(d,3,'fullTerms');
       }else if(path[2]==='send')appendSiteExamplesDelivery(d,3);
+      else if(path[2]==='later')followUpChoice(d,3);
       else d.append(step(x.finish,x.declineText,[],3));
      }
     }else if(scenario===0 && path[1]==='price'){
@@ -926,135 +1026,70 @@ function render(){
      }
       }else channelParent.append(step(x.finish,x.declineText,[],3));
      }
-    }else if(scenario===1 && path[1]==='price'){
-     const a=(r,l)=>language==='ru'?r:l;
-     c.append(step('03',a('Новый сайт Start — 50 € в месяц с НДС, 600 € за первые 12 месяцев, до 5 страниц и две небольшие правки контента в месяц. Доработки существующего сайта оцениваем отдельно, по платформе и задаче. Мобильная версия и система записи — разные объёмы. Можем уточнить задачу, оценить работу и прислать предложение?','Jauna Start lapa — 50 € mēnesī ar PVN, 600 € pirmajos 12 mēnešos, līdz 5 lapām un divi nelieli satura labojumi mēnesī. Esošas lapas uzlabojumus vērtējam atsevišķi pēc platformas un uzdevuma. Mobilā versija un pieraksta sistēma ir dažādi darbi. Vai precizēt uzdevumu, novērtēt darbu un atsūtīt piedāvājumu?'),[[x.send,'send'],[x.decline,'decline']],2));
-     if(path[2]){const d=branch(c);if(path[2]==='send')appendEstimateDelivery(d,3);else d.append(step(x.finish,x.declineText,[],3));}
+    }else if((scenario===1||scenario===2)&&path[1]==='price'){
+      appendImprovementResponse(c,2,'price');
     }else if(scenario===1){
-     const ru=language==='ru',a=(r,l)=>ru?r:l;
-     const stop=a("Если сайт устраивает, отлично. Не буду предлагать лишнее. Хорошего дня!","Ja mājaslapa apmierina, lieliski. Nepiedāvāšu neko lieku. Lai jauka diena!");
-     c.append(step('03',a("Из того, что обсудили, вам что-то пригодилось бы или всё устраивает? (Валдис: если задача уже названа, не переспрашивай.)","Vai no apspriestā kaut kas jums noderētu, vai viss apmierina? (Valdi: ja uzdevums jau nosaukts, nepārjautā.)"),[
-      [a('Всё устраивает','Viss apmierina'),'fine'],[a('Есть что улучшить','Ir ko uzlabot'),'improve'],[a('Не задумывались','Neesam domājuši'),'unsure'],[x.decline,'stop']
-     ],2));
-     if(path[2]){
-      const d=branch(c),v=path[2];
-      if(v==='stop')d.append(step(x.finish,a("Понимаю, тогда на этом остановимся. Не буду отвлекать вас дальше. Хорошего вам дня!","Saprotu, tad ar to arī beigsim. Neaizkavēšu jūs ilgāk. Lai jums jauka diena!"),[],3));
-      else if(v==='fine'){
-       d.append(step('04',a("Отлично, сайт менять не нужно. Мы ещё делаем AI-чатботов: они отвечают на частые вопросы по подготовленной информации и помогают собирать заявки. Это может разгрузить сотрудников. Вам было бы интересно?","Lieliski, mājaslapa nav jāmaina. Veidojam arī AI čatbotus: tie pēc sagatavotas informācijas atbild uz biežiem jautājumiem un palīdz pieņemt pieteikumus. Tas var atvieglot darbinieku darbu. Vai interesētu?"),[[a('Интересно узнать подробнее','Vēlos uzzināt vairāk'),'botYes'],[x.decline,'stop']],3));
-       if(path[3]){
-        const e=branch(d);
-        if(path[3]==='botYes'){
-         appendBotDiscussion(e,4);
-        }else e.append(step(x.finish,x.declineText,[],4));
-       }
-      }
-      else {
-       const improving=v==='improve';
-       d.append(step('04',improving?a("Не нужно переделывать весь сайт. Можно сохранить хорошее и улучшить только нужное: страницы, мобильную версию, каталог или заявки. Помогаем и с логотипами и поддержкой. Передам задачу разработчикам, они оценят работу отдельно. (Валдис: не переспрашивай уже названную проблему.)","Nav jāpārveido visa lapa. Varam saglabāt labo un uzlabot tikai vajadzīgo: lapas, mobilo versiju, katalogu vai pieteikumus. Palīdzam arī ar logotipiem un uzturēšanu. Nodošu uzdevumu izstrādātājiem, viņi novērtēs darbu atsevišķi. (Valdi: nepārjautā jau nosaukto problēmu.)"):a("Можно начать с одного улучшения: заметнее контакты или проще форма заявки. (Валдис: подбери пример под ответ клиента.)","Varam sākt ar vienu uzlabojumu: redzamākiem kontaktiem vai ērtāku pieteikuma formu. (Valdi: pielāgo piemēru klienta atbildei.)"),improving?[
-        [a('Внешний вид','Izskats'),'look'],[a('Удобство','Lietošanas ērtums'),'usability'],[a('Функции','Funkcijas'),'features'],[x.decline,'stop']
-       ]:[
-        [a('Рассказывает об услугах','Informē par pakalpojumiem'),'info'],[a('Принимает заявки','Pieņem pieteikumus'),'leads'],[a('Другое','Cits'),'other'],[x.decline,'stop']
-       ],3));
-       if(path[3]){
-        const e=branch(d),w=path[3];
-        if(w==='stop')e.append(step(x.finish,stop,[],4));
-        else {
-         const questions={
-          look:a("Можно освежить фото, шрифты или блоки, сохранив всё, что хорошо работает. Оценим только нужные изменения.","Varam atsvaidzināt foto, burtveidolus vai blokus, saglabājot to, kas darbojas. Novērtēsim tikai vajadzīgās izmaiņas."),
-          usability:a("Можно улучшить меню, контакты и заявку с телефона, не переделывая всё. Начнём постепенно.","Varam uzlabot izvēlni, kontaktus un pieteikumu telefonā, nepārveidojot visu. Sāksim pakāpeniski."),
-          features:a("Можем добавить форму, онлайн-запись, каталог или AI-бота. Бот отвечает на частые вопросы по подготовленной информации и помогает с заявками. Можно добавлять функции постепенно, каждую оценим отдельно и согласуем цену. (Валдис: опирайся на задачу клиента.)","Varam pievienot formu, tiešsaistes pierakstu, katalogu vai AI botu. Bots pēc sagatavotas informācijas atbild uz biežiem jautājumiem un palīdz ar pieteikumiem. Funkcijas var pievienot pakāpeniski, katrai atsevišķi novērtējot darbu un saskaņojot cenu. (Valdi: balsties uz klienta uzdevumu.)"),
-          info:a("Главное — чтобы клиент быстро нашёл услугу, цену и контакты. Можно переставить информацию без полной переделки.","Galvenais, lai klients ātri atrod pakalpojumu, cenu un kontaktus. Informāciju var pārkārtot bez pilnīgas pārveides."),
-          leads:a("Для заявок можно упростить форму и сделать кнопку связи заметнее на телефоне. Если нужно, обсудим AI-бота для частых вопросов и заявок.","Pieteikumiem var vienkāršot formu un izcelt saziņas pogu telefonā. Ja vajag, apspriedīsim AI botu biežiem jautājumiem un pieteikumiem."),
-          other:a("Можно начать с чего-то одного: услуги, примеры работ, заявки или контакты. Остальное потом.","Var sākt ar vienu lietu: pakalpojumiem, darbu piemēriem, pieteikumiem vai kontaktiem. Pārējo vēlāk.")
-         };
-         e.append(step('05',questions[w],[[a('Есть сложности','Ir grūtības'),'problem'],[a('Всё работает хорошо','Viss darbojas labi'),'fine'],[a('Не хочу обсуждать','Nevēlos apspriest'),'stop']],4));
-         if(path[4]){
-          const g=branch(e),z=path[4];
-          if(z!=='problem'){g.append(step(x.finish,stop,[],5))}
-          else {
-            g.append(step('06',a("Тогда давайте уточним объём работ и подготовим оценку.","Tad precizēsim darbu apjomu un sagatavosim izmaksu aprēķinu."),[
-            [a('Да, интересно','Jā, interesē'),'yes'],[a('Дорого','Par dārgu'),'expensive'],[a('У нас есть разработчик','Mums ir izstrādātājs'),'developer'],[a('Сейчас не время','Šobrīd nav īstais laiks'),'later'],[x.decline,'stop']
-           ],5));
-           if(path[5]){
-            const h=branch(g),q=path[5];
-             if(q==='yes')appendEstimateDelivery(h,6);
-            else if(q==='expensive')h.append(step('07',a("Не обязательно переделывать всё. Можно начать с кнопки связи, формы заявки или мобильной страницы. Цена зависит от сайта — сначала оценим задачу. Есть примерный бюджет?","Nav jāpārveido viss. Var sākt ar saziņas pogu, pieteikuma formu vai mobilo lapu. Cena atkarīga no vietnes — vispirms novērtēsim uzdevumu. Vai ir aptuvens budžets?"),[[a('Есть бюджет','Ir budžets'),'budget'],[a('Пока изучаем','Pagaidām pētām'),'explore'],[x.decline,'stop']],6));
-            else if(q==='developer')h.append(step('07',a("Мы не собираемся заменять вашего разработчика. Можем помочь с одной задачей: мобильной версией, разделом или формой. Если всё успеваете, помощь не нужна. Есть задача, которую пока откладываете?","Neplānojam aizstāt jūsu izstrādātāju. Varam palīdzēt ar vienu uzdevumu: mobilo versiju, sadaļu vai formu. Ja ar visu tiekat galā, palīdzība nav vajadzīga. Vai ir kāds atlikts uzdevums?"),[[a('Нет, всё закрыто','Nē, viss ir atrisināts'),'fine'],[a('Да, есть такая задача','Jā, ir šāds uzdevums'),'gap'],[x.decline,'stop']],6));
-            else if(q==='later')followUpChoice(h,6,a('Хотите вернуться к этому позже? Когда удобно?','Vai vēlaties atgriezties pie tā vēlāk? Kad būtu ērti?'));
-            else h.append(step(x.finish,stop,[],6));
-            if(['expensive','developer'].includes(q)&&path[6]){
-             const j=branch(h),u=path[6];
-             if(u==='budget'||u==='explore'||u==='gap')j.append(step('08',a("Можем предложить два варианта: небольшую доработку или отдельный проект. Цену назовём после просмотра задачи. Отправить варианты на рабочую почту?","Varam piedāvāt divus variantus: nelielu uzlabojumu vai atsevišķu projektu. Cenu noteiksim pēc uzdevuma apskates. Nosūtīt variantus uz darba e-pastu?"),[[x.send,'send'],[x.decline,'stop']],7));
-             else j.append(step(x.finish,stop,[],7));
-             if(path[7]&&(u==='budget'||u==='explore'||u==='gap')){
-              const k=branch(j);if(path[7]==='send')contactNext(k,8,estimateContactEnd(0));else k.append(step(x.finish,stop,[],8));
-             }
-            }
-           }
-          }
+      const ru=language==='ru',a=(r,l)=>ru?r:l;
+      c.append(step('03',a("Что сейчас актуально: что-то улучшить или сайт вас полностью устраивает? (Валдис: если задача уже названа, выбери ответ без повторного вопроса.)","Kas šobrīd aktuāli: kaut ko uzlabot vai mājaslapa pilnībā apmierina? (Valdi: ja uzdevums jau nosaukts, izvēlies atbildi bez atkārtota jautājuma.)"),[
+       [a('Всё устраивает','Viss apmierina'),'fine'],[a('Есть что улучшить','Ir ko uzlabot'),'improve'],[a('Не задумывались','Neesam domājuši'),'unsure'],[x.later,'later'],[x.decline,'stop']
+      ],2));
+      if(path[2]){
+       const d=branch(c),v=path[2];
+       if(v==='stop')d.append(step(x.finish,x.declineText,[],3));
+       else if(v==='later')followUpChoice(d,3);
+       else if(v==='fine'){
+        d.append(step('04',a("Отлично, сайт менять не нужно. Если вам мешают частые вопросы клиентов, можем помочь с AI-чатботом без переделки сайта. Было бы интересно?","Lieliski, mājaslapa nav jāmaina. Ja biežie klientu jautājumi aizņem laiku, varam palīdzēt ar AI čatbotu, nepārveidojot lapu. Vai interesētu?"),[[a('Интересно подробнее','Vēlos uzzināt vairāk'),'botYes'],[x.later,'later'],[x.decline,'stop']],3));
+        if(path[3]){const e=branch(d);if(path[3]==='botYes')appendBotDiscussion(e,4);else if(path[3]==='later')followUpChoice(e,4);else e.append(step(x.finish,x.declineText,[],4));}
+       }else{
+        const improving=v==='improve';
+        d.append(step('04',improving?a("Весь сайт переделывать не нужно. Что именно хочется улучшить? (Валдис: если уже назвали проблему, выбери нужный пункт.)","Visa mājaslapa nav jāpārveido. Ko tieši gribētos uzlabot? (Valdi: ja problēma jau nosaukta, izvēlies atbilstošo punktu.)"):a("Что для вас важнее на сайте: показать услуги, принимать заявки или что-то другое?","Kas jums mājaslapā ir svarīgāks: parādīt pakalpojumus, saņemt pieteikumus vai kas cits?"),improving?[
+         [a('Внешний вид','Izskats'),'look'],[a('Удобство','Lietošanas ērtums'),'usability'],[a('Функции','Funkcijas'),'features'],[a('Логотип или поддержка','Logotips vai atbalsts'),'other'],[x.later,'later'],[x.decline,'stop']
+        ]:[
+         [a('Услуги и информация','Pakalpojumi un informācija'),'info'],[a('Заявки','Pieteikumi'),'leads'],[a('Другое','Cits'),'other'],[a('Всё работает хорошо','Viss darbojas labi'),'stop'],[x.later,'later'],[x.decline,'stop']
+        ],3));
+        if(path[3]){
+         const e=branch(d),w=path[3];
+         if(w==='stop')e.append(step(x.finish,x.declineText,[],4));
+         else if(w==='later')followUpChoice(e,4);
+         else {
+          const prompts={
+           look:a("Можно освежить фото, шрифты или блоки, сохранив всё, что хорошо работает.","Varam atsvaidzināt foto, burtveidolus vai blokus, saglabājot to, kas darbojas."),
+           usability:a("Можно упростить меню, контакты и заявку с телефона без полной переделки.","Varam uzlabot izvēlni, kontaktus un pieteikumu telefonā bez pilnīgas pārveides."),
+           features:a("Можем добавить форму, онлайн-запись, каталог или AI-бота. Каждую функцию оценим отдельно.","Varam pievienot formu, tiešsaistes pierakstu, katalogu vai AI botu. Katru funkciju novērtēsim atsevišķi."),
+           info:a("Можно сделать услуги, цены и контакты заметнее, если сейчас их неудобно искать.","Varam izcelt pakalpojumus, cenas un kontaktus, ja šobrīd tos ir grūti atrast."),
+           leads:a("Можно упростить форму заявки или добавить кнопку связи, а при необходимости — AI-бота.","Varam vienkāršot pieteikuma formu vai pievienot saziņas pogu, ja vajag — AI botu."),
+           other:a("Можем начать с одной задачи — например, логотипа, обновления сайта или отдельного раздела.","Varam sākt ar vienu uzdevumu — piemēram, logotipu, lapas atjauninājumu vai atsevišķu sadaļu.")
+          };
+          appendImprovementOffer(e,4,prompts[w]+' '+a("Можем оценить нужную доработку.","Varam novērtēt vajadzīgo uzlabojumu."));
          }
         }
        }
       }
-     }
-    }else if(scenario===2 && path[1]==='price'){
-     const ru=language==='ru';
-     c.append(step('03',ru?'Цена доработки зависит от задачи: кнопки, запись, каталог или AI-бот — разный объём. Start за 50 € в месяц — только новый информационный сайт до 5 страниц. Покажите сайт и нужные изменения, оценим отдельно и согласуем цену заранее. Подготовить оценку?':'Uzlabojumu cena atkarīga no uzdevuma: pogas, pieraksts, katalogs vai AI bots ir dažādi darbi. Start par 50 € mēnesī — tikai jaunai informatīvai lapai līdz 5 lapām. Parādiet vietni un vajadzīgās izmaiņas, novērtēsim atsevišķi un cenu saskaņosim iepriekš. Sagatavot aprēķinu?',[[ru?'Да, давайте':'Jā, precizēsim','send'],[x.decline,'stop']],2));
-     if(path[2]){
-      const d=branch(c);
-      if(path[2]==='send')appendEstimateDelivery(d,3);else d.append(step(x.finish,x.declineText,[],3));
-     }
     }else if(scenario===2){
-     const ru=language==='ru',a=(r,l)=>ru?r:l;
-     const bye=a("Понимаю, не отвлекаю. Хорошего дня!","Saprotu, netraucēšu. Lai jauka diena!");
-     c.append(step('03',a("Не нужно менять всё. Что лучше улучшить сначала: внешний вид, мобильную версию, заявки или обновление информации? (Валдис: не переспрашивай, если клиент уже назвал проблему.)","Nav jāmaina viss. Ko labāk uzlabot vispirms: izskatu, mobilo versiju, pieteikumus vai informācijas atjaunošanu? (Valdi: nepārjautā jau nosaukto problēmu.)"),[
-      [a('Устаревший дизайн','Novecojis dizains'),'design'],
-      [a('Неудобно с телефона','Neērti telefonā'),'mobile'],
-      [a('Мало заявок','Maz pieteikumu'),'leads'],
-      [a('Сложно обновлять','Grūti atjaunot'),'updates'],
-      [a('Не знаю точно','Nezinu precīzi'),'unknown'],
-      [x.decline,'stop']
-     ],2));
-     if(path[2]){
-      const d=branch(c),v=path[2];
-      if(v==='stop')d.append(step(x.finish,bye,[],3));
-      else {
-       const prompts={
-        design:a("Можно освежить фото, оформление и структуру. Сначала посмотрим, что стоит сохранить.","Varam atsvaidzināt foto, noformējumu un struktūru. Vispirms apskatīsim, ko saglabāt."),
-        mobile:a("Можно сделать меню понятнее, текст читабельнее и кнопку связи заметнее на телефоне. Остальное не трогаем.","Telefonā varam uzlabot izvēlni, teksta lasāmību un saziņas pogu. Pārējās sadaļas neaiztiekam."),
-        leads:a("Сначала посмотрим, удобно ли оставлять заявку с телефона. Можно упростить форму, добавить кнопку связи или AI-бота для вопросов и заявок. Рост продаж не обещаем.","Vispirms pārbaudīsim, vai telefonā ērti pieteikties. Varam vienkāršot formu, pievienot saziņas pogu vai AI botu jautājumiem un pieteikumiem. Pārdošanas pieaugumu nesolām."),
-        updates:a("Если цены, услуги или фото меняются часто, сделаем обновление проще. Не нужно переделывать весь сайт.","Ja cenas, pakalpojumi vai foto mainās bieži, varam atvieglot atjaunošanu. Nav jāpārveido visa lapa."),
-        unknown:a("Ничего страшного. Можем быстро посмотреть сайт и мобильную версию, а потом сказать, есть ли смысл что-то менять.","Nekas. Varam īsi apskatīt mājaslapu un mobilo versiju, tad pateikt, vai vispār kas jāmaina.")
-       };
-       d.append(step('04',prompts[v],[
-        [a('Да, обсудим','Jā, apspriedīsim'),'discuss'],
-        [a('Пока не актуально','Pagaidām nav aktuāli'),'later'],
-        [x.decline,'stop']
-       ],3));
-       if(path[3]){
-        const e=branch(d);
-        if(path[3]!=='discuss')e.append(step(x.finish,bye,[],4));
-        else {
-          e.append(step('05',a("Тогда давайте уточним объём работ и подготовим оценку.","Tad precizēsim darbu apjomu un sagatavosim izmaksu aprēķinu."),[
-           [a('Да, давайте','Jā, precizēsim'),'yes'],
-          [a('Сколько стоит?','Cik maksā?'),'price'],
-          [a('Есть свой разработчик','Ir savs izstrādātājs'),'developer'],
-          [x.decline,'stop']
-         ],4));
-         if(path[4]){
-          const f=branch(e),w=path[4];
-           if(w==='yes')appendEstimateDelivery(f,5);
-          else if(w==='price'||w==='developer')f.append(step('06',w==='price'?a("Единой цены на доработки нет: небольшая правка и система записи — разные задачи. Уточним объём и согласуем цену заранее.","Uzlabojumiem nav vienotas cenas: neliels labojums un pieraksta sistēma ir dažādi darbi. Precizēsim apjomu un iepriekš saskaņosim cenu."):a("Можем помочь вашему разработчику с отдельной задачей: мобильной формой или разделом. Цену согласуем заранее. Если всё делаете сами, помощь не нужна. Есть что оценить?","Varam palīdzēt jūsu izstrādātājam ar atsevišķu uzdevumu: mobilo formu vai sadaļu. Cenu saskaņosim iepriekš. Ja visu darāt paši, palīdzība nav vajadzīga. Vai ir ko novērtēt?"),[[a('Да, давайте','Jā, precizēsim'),'send'],[x.decline,'stop']],5));
-          else f.append(step(x.finish,bye,[],5));
-          if(w!=='yes'&&path[5]){
-           const g=branch(f);
-           if(path[5]==='send')appendEstimateDelivery(g,6);else g.append(step(x.finish,bye,[],6));
-          }
-         }
-        }
+      const ru=language==='ru',a=(r,l)=>ru?r:l;
+      c.append(step('03',a("Не нужно менять всё. Что лучше улучшить сначала? (Валдис: если проблема уже названа, не переспрашивай.)","Nav jāmaina viss. Ko labāk uzlabot vispirms? (Valdi: ja problēma jau nosaukta, nepārjautā.)"),[
+       [a('Устаревший дизайн','Novecojis dizains'),'design'],
+       [a('Неудобно с телефона','Neērti telefonā'),'mobile'],
+       [a('Мало заявок','Maz pieteikumu'),'leads'],
+       [a('Сложно обновлять','Grūti atjaunot'),'updates'],
+       [a('Не знаю точно','Nezinu precīzi'),'unknown'],
+       [x.later,'later'],[x.decline,'stop']
+      ],2));
+      if(path[2]){
+       const d=branch(c),v=path[2];
+       if(v==='stop')d.append(step(x.finish,x.declineText,[],3));
+       else if(v==='later')followUpChoice(d,3);
+       else {
+        const prompts={
+         design:a("Можно освежить фото, оформление и структуру, сохранив всё, что работает.","Varam atsvaidzināt foto, noformējumu un struktūru, saglabājot to, kas darbojas."),
+         mobile:a("Можно сделать меню понятнее, текст читабельнее и кнопку связи заметнее на телефоне.","Telefonā varam uzlabot izvēlni, teksta lasāmību un saziņas pogu."),
+         leads:a("Можно упростить заявку, добавить кнопку связи или AI-бота. Рост продаж не обещаем.","Varam vienkāršot pieteikumu, pievienot saziņas pogu vai AI botu. Pārdošanas pieaugumu nesolām."),
+         updates:a("Если цены, услуги или фото меняются часто, можно сделать их обновление проще.","Ja cenas, pakalpojumi vai foto mainās bieži, varam atvieglot atjaunošanu."),
+         unknown:a("Можем сначала посмотреть сайт и мобильную версию, чтобы понять, есть ли смысл что-то менять.","Varam vispirms apskatīt lapu un mobilo versiju, lai saprastu, vai vispār kas jāmaina.")
+        };
+        appendImprovementOffer(d,3,prompts[v]+' '+a("Можем оценить нужную доработку.","Varam novērtēt vajadzīgo uzlabojumu."));
        }
       }
-     }
     }else if(path[1]==='decline')c.append(step(x.finish,scenario===1?(language==='ru'?'Понимаю, не буду отвлекать. Хорошего дня!':'Saprotu, netraucēšu. Lai jauka diena!'):x.declineText,[],2));
     else{
      c.append(step('03',x.pricing,[[x.send,'send'],[x.later,'later'],[x.decline,'decline']],2));
