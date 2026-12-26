@@ -262,3 +262,23 @@ header > *, #app .step > *, .safety > *, .call-notes > *, .call-helper-panel > *
   .call-toolbar .choice{padding:7px 8px;min-height:34px;font-size:11px}
   #app .step{scroll-margin-top:124px}
 }
+
+/* Compact touch layout: search stays reachable and closes without scrolling the call. */
+.safety .guide-close{display:none}
+.safety.guide-panel-open .guide-close{display:block}
+@media(max-width:650px){
+ .call-toolbar{gap:5px;padding:6px;top:3px}
+ .call-toolbar .choice{min-height:44px;padding:8px 9px;font-size:12px;flex:0 1 auto}
+ #app .step .choices .choice{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+ #app .step{scroll-margin-top:154px}
+ .guide-floating,.guide-panel-open{right:8px!important;left:8px!important;bottom:max(8px,env(safe-area-inset-bottom))!important;width:auto!important;max-width:none!important;max-height:calc(100vh - 150px)!important;max-height:min(67dvh,calc(100dvh - 150px))!important;overscroll-behavior:contain}
+ #safety.guide-panel-open{padding:10px!important}
+ #safety.guide-panel-open .safety-drag-handle{display:none}
+ #safety.guide-panel-open .safety-title-row{position:sticky;top:-10px;z-index:5;flex-wrap:wrap;background:#14291f;padding:8px 0;margin:0 0 7px}
+ #safety.guide-panel-open .safety-title{font-size:12px;flex:1 1 100%}
+ #safety.guide-panel-open .safety-collapse{min-height:44px}
+ #faq-assistant{margin-top:8px;padding:10px;min-width:0}
+ #faq-assistant textarea,.call-notes textarea{font-size:16px!important;min-height:70px}
+ #faq-assistant button,.notes-actions button{min-height:44px}
+ #faq-assistant .assist-answer{overflow-wrap:anywhere}
+}
