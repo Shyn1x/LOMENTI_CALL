@@ -591,7 +591,18 @@ function appendProposalFollowUp(parent,level){
  if(!path[level])return;
  const b=branch(parent),v=path[level];
  const ready=(container,at)=>{
-  contactNext(container,at,ru?'Отлично! Давайте уточним детали. Если вы согласны, отправим договор на рабочую почту. Первый счёт — после согласования и подписания. Куда отправить документы? (Валдис: уточни почту и ответственного только при необходимости.)':'Lieliski! Precizēsim detaļas. Ja piekrītat, nosūtīsim līgumu uz darba e-pastu. Pirmais rēķins — pēc saskaņošanas un parakstīšanas. Kur nosūtīt dokumentus? (Valdi: precizē e-pastu un atbildīgo tikai tad, ja nepieciešams.)');
+  const finish=(target,n)=>target.append(step(x.finish,ru?'Отлично, отправлю договор. После подписания пришлём первый счёт. Спасибо! (Валдис: зафиксируй согласие и передай задачу команде. Не назначай ещё один звонок без просьбы клиента.)':'Lieliski, nosūtīšu līgumu. Pēc parakstīšanas nosūtīsim pirmo rēķinu. Paldies! (Valdi: fiksē piekrišanu un nodod uzdevumu komandai. Neplāno vēl vienu zvanu bez klienta lūguma.)',[],n));
+  container.append(step(String(at+1).padStart(2,'0'),ru?'Отлично! Тогда подготовим договор и отправим его на рабочую почту.':'Lieliski! Tad sagatavosim līgumu un nosūtīsim to uz darba e-pastu.',ru?[['Да, на согласованную почту','proposalSendDocs'],['Укажу почту','proposalOtherEmail'],['Пока не готов','proposalUnread'],[x.decline,'proposalStop']]:[['Jā, uz saskaņoto e-pastu','proposalSendDocs'],['Norādīšu e-pastu','proposalOtherEmail'],['Pagaidām neesmu gatavs','proposalUnread'],[x.decline,'proposalStop']],at));
+  if(!path[at])return;
+  const n=branch(container),answer=path[at];
+  if(answer==='proposalSendDocs'){finish(n,at+1);return;}
+  if(answer==='proposalOtherEmail'){
+   n.append(step(String(at+2).padStart(2,'0'),ru?'Хорошо, на какую почту отправить договор?':'Labi, uz kuru e-pastu nosūtīt līgumu?',ru?[['Почта согласована','proposalSendDocs'],['Пока не готов','proposalUnread'],[x.decline,'proposalStop']]:[['E-pasts saskaņots','proposalSendDocs'],['Pagaidām neesmu gatavs','proposalUnread'],[x.decline,'proposalStop']],at+1));
+   if(path[at+1]){const next=branch(n);if(path[at+1]==='proposalSendDocs')finish(next,at+2);else if(path[at+1]==='proposalUnread')followUpChoice(next,at+2,ru?'Хотите вернуться к оформлению позже?':'Vai vēlaties vēlāk atgriezties pie noformēšanas?');else next.append(step(x.finish,x.declineText,[],at+2));}
+   return;
+  }
+  if(answer==='proposalUnread'){followUpChoice(n,at+1,ru?'Хотите вернуться к оформлению позже?':'Vai vēlaties vēlāk atgriezties pie noformēšanas?');return;}
+  n.append(step(x.finish,x.declineText,[],at+1));
  };
  if(v==='proposalOk'){ready(b,level+1);return;}
  if(v==='proposalUnread'){followUpChoice(b,level+1,ru?'Понимаю. Хотите вернуться к предложению позже?':'Saprotu. Vai vēlaties vēlāk atgriezties pie piedāvājuma?');return;}
@@ -603,7 +614,7 @@ function appendProposalFollowUp(parent,level){
   b.append(step('02',ru?'Вас смущает общая сумма или формат оплаты?':'Jūs mulsina kopējā summa vai maksājuma veids?',ru?[['Сумма','proposalTotal'],['Формат оплаты','proposalFormat'],[x.decline,'proposalStop']]:[['Summa','proposalTotal'],['Maksājuma veids','proposalFormat'],[x.decline,'proposalStop']],level+1));
   if(path[level+1]){const n=branch(b);if(path[level+1]==='proposalStop')n.append(step(x.finish,x.declineText,[],level+2));else{
    const payment=path[level+1]==='proposalFormat';
-    n.append(step('03',payment?(ru?'Понимаю. Можем обсудить другой порядок оплаты и подтвердить его с командой.':'Saprotu. Varam apspriest citu maksājumu kārtību un apstiprināt to komandā.'):(ru?'Понимаю. Посмотрим, можно ли убрать необязательные работы и пересчитать стоимость.':'Saprotu. Apskatīsim, vai var izņemt nevajadzīgos darbus un pārrēķināt cenu.'),ru?[[payment?'Уточним оплату':'Пересчитайте объём','proposalRevise'],['Условия подходят','proposalOk'],['Нужно время','proposalUnread'],[x.decline,'proposalStop']]:[[payment?'Precizēsim apmaksu':'Pārrēķiniet apjomu','proposalRevise'],['Nosacījumi der','proposalOk'],['Vajag laiku','proposalUnread'],[x.decline,'proposalStop']],level+2));
+    n.append(step('03',payment?(ru?'Понимаю. Можем обсудить другой порядок оплаты и подтвердить его с командой.':'Saprotu. Varam apspriest citu maksājumu kārtību un apstiprināt to komandā.'):(ru?'Понимаю. Посмотрим, можно ли убрать необязательные работы и пересчитать стоимость.':'Saprotu. Apskatīsim, vai var izņemt nevajadzīgos darbus un pārrēķināt cenu.'),ru?[[payment?'Уточним оплату':'Пересчитайте объём','proposalRevise'],['Оставим прежние условия','proposalOk'],['Нужно время','proposalUnread'],[x.decline,'proposalStop']]:[[payment?'Precizēsim apmaksu':'Pārrēķiniet apjomu','proposalRevise'],['Paliekam pie iepriekšējiem nosacījumiem','proposalOk'],['Vajag laiku','proposalUnread'],[x.decline,'proposalStop']],level+2));
    if(path[level+2]){const z=branch(n);if(path[level+2]==='proposalRevise')appendEstimateDelivery(z,level+3,payment?'proposalPayment':'proposal');else if(path[level+2]==='proposalOk')ready(z,level+3);else if(path[level+2]==='proposalUnread')followUpChoice(z,level+3,ru?'Хотите договориться, когда продолжить?':'Vai vēlaties vienoties, kad turpināt?');else z.append(step(x.finish,x.declineText,[],level+3));}
   }}return;
  }
